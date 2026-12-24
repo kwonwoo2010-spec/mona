@@ -109,7 +109,8 @@
 
       // 거래처: 영문 메인 + 작은 회색 한글 병기
       var AGENCY_MAP = {
-        '트레이지 (독립몰)': ['TRAZY', '트레이지 (독립몰)'],
+        '트레이지 (독립몰)': ['MONA YongPyong', ''],
+        '트레이지(독립몰)': ['MONA YongPyong', ''],
         '트레이지 (TZ)': ['TRAZY', '트레이지 (TZ)'],
         '트레이지': ['TRAZY', '트레이지'],
         '로얄여행사': ['Royal Travel', '로얄여행사'],
@@ -209,10 +210,12 @@
       }
 
       function agencyHtml(agency) {
-        var v = String(agency || '').trim();
-        if (!v) return '-';
-        if (AGENCY_MAP[v]) return twoLineHtml(AGENCY_MAP[v][0], AGENCY_MAP[v][1]);
-        return twoLineHtml(v, '');
+        var raw = String(agency || '').trim();
+        if (!raw) return '-';
+        var key = raw.replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, ' ').trim();
+        if (AGENCY_MAP[key]) return twoLineHtml(AGENCY_MAP[key][0], AGENCY_MAP[key][1]);
+        if (key.replace(/\s+/g, '') === '트레이지(독립몰)') return twoLineHtml('MONA YongPyong', '');
+        return twoLineHtml(raw, '');
       }
 
       function isBoardLesson(item, itemEn) {
