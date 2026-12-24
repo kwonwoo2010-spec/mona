@@ -36,11 +36,11 @@
     .t-row:last-child{border-bottom:0}
     .t-k{color:#64748b;font-weight:600;white-space:nowrap;line-height:1.3;flex:none}
     /* v3: 영문 굵게(왼쪽) + 작은 한글 연하게(오른쪽) 한 줄 인라인 — 긴 값은 flex-wrap으로 오른쪽 정렬 유지 */
-    .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 5px}
+    .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 6px}
     .v-main{color:#0f172a;font-weight:700;font-size:13px;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
-    .v-main.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:800}
+    .v-main.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:700;white-space:nowrap}
     .v-sub{font-size:11px;font-weight:500;color:#64748b;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
-    .v-sub.v-time{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.005em;line-height:1.24;font-weight:600;color:#64748b}
+    .v-sub.v-time{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.005em;line-height:1.24;font-weight:600;color:#64748b;white-space:nowrap}
     .t-v--stack{flex-direction:column;align-items:flex-end;gap:1px}
     .bc-box{margin:auto 10px 0;padding:11px 8px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
     .bc-svg{flex:none;display:flex;align-items:center;justify-content:center;min-height:0}
@@ -159,7 +159,7 @@
 
       var BC_QUIET = 10;   // quiet zone: 10 modules each side (Code128 spec)
       var BC_HEIGHT = 90;  // fixed bar height (CSS px) for every ticket
-      var DATE_STACKED = true;  // Date 값: true=날짜 위·시간 아래(2줄) / false=한 줄 인라인
+      var DATE_STACKED = false;  // Date 값: false=오른쪽 한 줄 인라인(날짜+시간, flex-wrap) / true=날짜 위·시간 아래(2줄)
 
       // Code128B module pattern in integer module units (bars: [startModule, widthModule])
       function code128Modules(text) {
