@@ -19,24 +19,24 @@
     .card-wrap{padding:0 16px;position:relative;flex:none}
     #content > .card-wrap{margin-top:-24px}
     .ticket-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-    .ticket{background:#fff;border-radius:22px;box-shadow:0 14px 36px rgba(11,31,58,.16);overflow:hidden;border:1px solid #e3eaf5;flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-    .t-head{padding:14px 18px 11px;border-bottom:1px dashed #c9d6e8;position:relative;flex:none}
+    .ticket{background:#fff;border-radius:22px;box-shadow:0 14px 36px rgba(11,31,58,.16);overflow:hidden;border:1px solid #e3eaf5;flex:0 0 auto;margin:auto 0;display:flex;flex-direction:column;min-height:0}
+    .t-head{padding:12px 18px 9px;border-bottom:1px dashed #c9d6e8;position:relative;flex:none}
     .t-item{font-size:21px;font-weight:900;color:#0b2a5b;line-height:1.25;word-break:keep-all;padding-right:96px}
     .t-item-en{font-size:12.5px;font-weight:700;color:#475569;margin-top:3px;line-height:1.3}
     .t-count{position:absolute;right:14px;top:15px;font-size:11.5px;font-weight:800;color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:5px 10px;white-space:nowrap}
-    .t-rows{padding:2px 18px 0;flex:none}
-    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:5px 0;font-size:13.5px;border-bottom:1px solid #f0f4fa}
+    .t-rows{padding:0 18px 0;flex:none}
+    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:4px 0;font-size:13.5px;border-bottom:1px solid #f0f4fa}
     .t-row:last-child{border-bottom:0}
     .t-k{color:#64748b;font-weight:700;white-space:nowrap;padding-top:1px}
     .t-v{color:#0f172a;font-weight:800;text-align:right;word-break:break-word}
     .v-ko{display:block;line-height:1.3}
     .v-en{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-top:1px;line-height:1.3}
-    .bc-box{margin:6px 14px 0;padding:10px 12px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
-    .bc-svg{flex:1 1 auto;display:flex;align-items:stretch;min-height:56px}
-    .bc-svg svg{width:100%;height:100%;min-height:56px;max-height:220px;display:block;fill:#111827;shape-rendering:crispEdges}
+    .bc-box{margin:4px 10px 0;padding:10px 8px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+    .bc-svg{flex:none;display:flex;align-items:center;justify-content:center;min-height:0}
+    .bc-svg svg{display:block;max-width:100%;height:auto;fill:#111827;shape-rendering:crispEdges}
     .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:18.5px;font-weight:800;letter-spacing:3px;margin-top:6px;color:#111827;flex:none}
     .bc-cap{text-align:center;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.35;flex:none}
-    .guide{margin:8px 14px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:14px;padding:9px 13px;font-size:12px;line-height:1.45;color:#334155;flex:none}
+    .guide{margin:6px 14px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:14px;padding:8px 13px;font-size:12px;line-height:1.42;color:#334155;flex:none}
     .g-title{font-weight:900;color:#1d4ed8;font-size:12.5px;margin-bottom:3px}
     .g-list{margin:0;padding-left:16px}
     .g-list li{margin:1px 0}
@@ -58,7 +58,7 @@
       .t-head{padding:17px 20px 13px}
       .t-rows{padding:8px 20px 0}
       .t-row{padding:8px 0}
-      .bc-box{padding:14px 14px 12px}
+      .bc-box{padding:14px 8px 12px}
       .guide{padding:12px 15px;font-size:12.3px;line-height:1.5}
       .sp{height:10px}
       .nav{padding:12px 16px 2px}
@@ -133,7 +133,11 @@
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function code128bSvg(text, h) {
+      var BC_QUIET = 10;   // quiet zone: 10 modules each side (Code128 spec)
+      var BC_HEIGHT = 90;  // fixed bar height (CSS px) for every ticket
+
+      // Code128B module pattern in integer module units (bars: [startModule, widthModule])
+      function code128Modules(text) {
         var s = String(text || '');
         var vals = [104];
         var sum = 104;
@@ -157,14 +161,22 @@
             mods += w;
           }
         }
-        var q = 10;
-        var total = mods + q * 2;
-        var hh = h || 70;
+        return { modules: mods, bars: bars, total: mods + BC_QUIET * 2 };
+      }
+
+      // Renders at a fixed pixel size without any CSS stretching:
+      // module width `mw` CSS px (= integer device pixels at the measured DPR) is used on BOTH
+      // axes (uniform ratio for every ticket), bar height is always BC_HEIGHT, quiet zone 10 modules.
+      function code128bSvg(text, mw) {
+        var g = code128Modules(text);
+        var total = g.total;
+        var vbH = Math.round((BC_HEIGHT / mw) * 1000) / 1000;
+        var wpx = Math.round(total * mw * 100) / 100;
         var rects = '';
-        for (var b = 0; b < bars.length; b++) {
-          rects += '<rect x="' + (bars[b][0] + q) + '" y="0" width="' + bars[b][1] + '" height="' + hh + '"/>';
+        for (var b = 0; b < g.bars.length; b++) {
+          rects += '<rect x="' + (g.bars[b][0] + BC_QUIET) + '" y="0" width="' + g.bars[b][1] + '" height="' + vbH + '"/>';
         }
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + hh + '" preserveAspectRatio="none" fill="#111827" role="img" aria-label="Code128 ' + esc(s) + '">' + rects + '</svg>';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + vbH + '" width="' + wpx + '" height="' + BC_HEIGHT + '" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" fill="#111827" role="img" aria-label="Code128 ' + esc(text) + '">' + rects + '</svg>';
       }
 
       function renderError(title, msg) {
@@ -268,7 +280,7 @@
                 : '<div class="t-row"><span class="t-k">Agency</span><span class="t-v">' + agencyHtml(agency) + '</span></div>') +
               '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it.venue, it.item, it.itemEn) + '</span></div>' +
             '</div>' +
-            '<div class="bc-box"><div class="bc-svg">' + code128bSvg(it.barcode, 70) + '</div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
+            '<div class="bc-box"><div class="bc-svg" data-bc="' + esc(it.barcode) + '"></div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
             '<div class="guide"><div class="g-title">Ticket Locations &amp; Guide</div><ul class="g-list">' +
               '<li>Please scan the barcode above at the designated place. (1 entry / use only)</li>' +
               '<li>Increase your screen brightness for faster scanning.</li>' +
@@ -284,6 +296,24 @@
             '<button type="button" class="nav-btn" id="btnNext">Next &gt;</button></div>';
         }
         document.getElementById('content').innerHTML = html;
+
+        // One shared module width for every ticket: largest integer device-pixel module that fits
+        var hosts = document.querySelectorAll('.bc-svg[data-bc]');
+        var maxTotal = 0;
+        for (var hi = 0; hi < hosts.length; hi++) {
+          var tot = code128Modules(hosts[hi].getAttribute('data-bc')).total;
+          if (tot > maxTotal) maxTotal = tot;
+        }
+        var availW = hosts.length ? hosts[0].clientWidth : 0;
+        var dpr = window.devicePixelRatio || 1;
+        var devPx = maxTotal > 0 ? Math.floor((availW * dpr) / maxTotal) : 1;
+        if (devPx < 1) devPx = 1;
+        var maxDevPx = Math.floor(2 * dpr);
+        if (devPx > maxDevPx) devPx = maxDevPx;
+        var mw = devPx / dpr;
+        for (var si = 0; si < hosts.length; si++) {
+          hosts[si].innerHTML = code128bSvg(hosts[si].getAttribute('data-bc'), mw);
+        }
 
         var wraps = document.querySelectorAll('.ticket-wrap');
         var idx = 0;
