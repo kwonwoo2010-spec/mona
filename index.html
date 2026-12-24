@@ -38,20 +38,25 @@
     /* v3: 영문 굵게(왼쪽) + 작은 한글 연하게(오른쪽) 한 줄 인라인 — 긴 값은 flex-wrap으로 오른쪽 정렬 유지 */
     .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 6px}
     .v-main{color:#0f172a;font-weight:700;font-size:13px;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
+    .v-main.v-main--place{text-wrap:balance}
+    .v-main.v-main--long{font-size:12px;line-height:1.28}
     .v-main.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:700;white-space:nowrap}
     .v-sub{font-size:11px;font-weight:500;color:#64748b;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
+    .v-sub.v-sub--place{line-height:1.28}
     .v-sub.v-time{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.005em;line-height:1.24;font-weight:600;color:#64748b;white-space:nowrap}
     .t-v--stack{flex-direction:column;align-items:flex-end;gap:1px}
-    .bc-box{margin:auto 10px 0;padding:11px 8px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+    .bc-box{margin:0 10px;padding:11px 8px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
     .bc-svg{flex:none;display:flex;align-items:center;justify-content:center;min-height:0}
     .bc-svg svg{display:block;max-width:100%;height:auto;fill:#111827;shape-rendering:crispEdges}
     .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:17.5px;font-weight:800;letter-spacing:2.5px;margin-top:5px;color:#111827;flex:none;line-height:1.2}
     .bc-cap{text-align:center;font-size:10.8px;color:#64748b;margin-top:3px;line-height:1.32;flex:none;text-wrap:pretty}
-    .guide{margin:auto 10px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:10px 13px 11px;font-size:11.6px;line-height:1.46;color:#334155;flex:none;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+    .guide{margin:0 10px;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:11px 13px 11px;font-size:11.6px;line-height:1.46;color:#334155;flex:none;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
     .g-title{font-weight:800;color:#1d4ed8;font-size:11.6px;letter-spacing:.01em;margin-bottom:3px}
     .g-list{margin:0;padding-left:14px}
     .g-list li{margin:0;text-wrap:pretty}
-    .sp{height:10px;flex:none}
+    .g-list li.g-at{overflow-wrap:break-word}
+    .nw{white-space:nowrap}
+    .sp{flex:1 1 0;min-height:8px}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 0;flex:none}
     .nav-btn{border:1px solid #cbd5e1;background:#fff;color:#0b2a5b;font-family:inherit;font-weight:700;font-size:13.5px;border-radius:12px;padding:10px;min-width:108px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;letter-spacing:.01em}
     .nav-btn:active{background:#eef3ff}
@@ -75,7 +80,6 @@
       .v-sub{font-size:11.5px}
       .bc-box{padding:14px 8px 12px}
       .guide{padding:12px 15px;font-size:12.3px;line-height:1.5}
-      .sp{height:10px}
       .nav{padding:12px 16px 2px}
     }
     @media (max-width:360px){
@@ -388,21 +392,190 @@
         return null;
       }
 
-      // Place: 스키학교/보드학교 분리 + 영문 메인·한글 병기
-      function placeHtml(venue, item, itemEn) {
-        var v = String(venue || '').trim();
-        if (!v) return '-';
+      // >>> VENUE_MAP_BEGIN  (공식 티켓 장소 12종 — 2026-12-24)
+      var OFFICIAL_VENUES = {
+        cablecar:    { en: 'Dragon Plaza 2F – Cable Car Boarding Area', ko: '드래곤프라자 2층' },
+        helmet:      { en: 'Dragon Plaza, next to Gate 2 – Helmet Rental Center', ko: '드래곤프라자 2번 게이트 옆' },
+        lift:        { en: 'Main Ticket Office', ko: '메인 매표소' },
+        rental:      { en: 'Main Ticket Office', ko: '메인 매표소' },
+        skiLesson:   { en: 'Ski School', ko: '스키학교' },
+        boardLesson: { en: 'Snowboard School', ko: '보드학교' },
+        sled:        { en: 'Next to the Yellow Slope – Sledding Ticket Office', ko: '옐로우 슬로프 옆' },
+        anifore:     { en: 'Gold Snack (Throughout the Gold Slope Area) – Anifore Ticket Office', ko: '골드 스낵' },
+        inart:       { en: 'Behind Greenpia Condo (Rainbow Parking Lot) – INART Ticket Office', ko: '그린피아콘도 뒤' },
+        waterpark:   { en: 'Water Park Ticket Office', ko: '워터파크 매표소' },
+        chalet:      { en: 'Dragon Valley Hotel – The Chalet', ko: '드래곤밸리호텔' },
+        sauna:       { en: 'Dragon Valley Hotel 1F – Sauna', ko: '드래곤밸리호텔 1층' }
+      };
+
+      // 태그 문자열 → 'helmet' | 'rental' | 'lift' | ''
+      function venueTagOf(v) {
+        var s = String(v === null || v === undefined ? '' : v).trim().toLowerCase();
+        if (!s) return '';
+        if (/helmet|헬멧/.test(s)) return 'helmet';
+        if (/equipment\s*rental|rental|렌탈/.test(s)) return 'rental';
+        if (/lift|리프트/.test(s)) return 'lift';
+        return '';
+      }
+
+      // 제목 끝 괄호/대괄호 태그 추출: '렌탈+리프트+헬멧 패키지 2일권 (헬멧)' → '헬멧'
+      function venueLastParen(s) {
+        var m = String(s === null || s === undefined ? '' : s).match(/[\(（\[]\s*([^\)\）\]]+?)\s*[\)\）\]]\s*$/);
+        return m ? m[1].trim() : '';
+      }
+
+      // 패키지 하위 구분 태그 최우선 판별 — [Helmet]/[Rental]/[Lift], (헬멧)/(Helmet), subLabel …
+      function venueSubTag(it) {
+        if (!it) return '';
+        var ko = String(it.item || '');
+        var en = String(it.itemEn || '');
+        var sub = String(it.subLabel || it.sub_label || it.sub || it.tag || it.option || it.optionEn || '');
+        var br = (ko + ' ' + en + ' ' + sub).match(/\[\s*([^\[\]]{1,30}?)\s*\]/);
+        if (br) {
+          var bt = venueTagOf(br[1]);
+          if (bt) return bt;
+        }
+        var kt = venueTagOf(venueLastParen(ko));
+        if (kt) return kt;
+        var et = venueTagOf(venueLastParen(en));
+        if (et) return et;
+        if (sub) {
+          var n = 0, one = '';
+          if (/helmet|헬멧/i.test(sub)) { n++; one = 'helmet'; }
+          if (/equipment\s*rental|rental|렌탈/i.test(sub)) { n++; one = 'rental'; }
+          if (/lift|리프트/i.test(sub)) { n++; one = 'lift'; }
+          if (n === 1) return one;
+        }
+        return '';
+      }
+
+      // 공식 티켓 장소 판별 — { key, en, ko } 또는 null(미매칭 → 기존 venue 표시)
+      function officialVenue(it) {
+        if (!it) return null;
+        var ko = String(it.item || '');
+        var en = String(it.itemEn || '');
+        var typeKey = venueSubTag(it);   // 패키지 하위 태그 최우선
+        if (!typeKey) {
+          var src = ko + ' ' + en;
+          var isLesson = /강습|레슨|lesson/i.test(src);
+          var isBoard = /보드/.test(ko) || (/snowboard/i.test(en) && !/ski\s*\/\s*snowboard\s*lesson/i.test(en) && !/스키/.test(ko));
+          if (/케이블\s*카|balwangsan|cable\s*car/i.test(src)) typeKey = 'cablecar';
+          else if (/워터\s*파크|피크\s*아일랜드|water\s*park|peak\s*island/i.test(src)) typeKey = 'waterpark';
+          else if (/눈\s*썰매|썰매|sled/i.test(src)) typeKey = 'sled';
+          else if (/애니\s*포레|anifore/i.test(src)) typeKey = 'anifore';
+          else if (/인\s*아트|inart/i.test(src)) typeKey = 'inart';
+          else if (/더\s*샬레|조식|chalet|breakfast/i.test(src)) typeKey = 'chalet';
+          else if (/사우나|sauna/i.test(src)) typeKey = 'sauna';
+          else if (isLesson && isBoard) typeKey = 'boardLesson';
+          else if (isLesson) typeKey = 'skiLesson';
+          else if (/헬멧|helmet/i.test(src)) typeKey = 'helmet';
+          else if (/리프트|lift\s*pass|\blift\b/i.test(src)) typeKey = 'lift';
+          else if (/렌탈|rental/i.test(src)) typeKey = 'rental';
+        }
+        var v = typeKey ? OFFICIAL_VENUES[typeKey] : null;
+        if (!v) return null;
+        return { key: typeKey, en: v.en, ko: v.ko };
+      }
+
+      // 품목 영문 제목 — 일반 문구('Mona Yongpyong Ticket' 등)로 떨어지면 공식 12종 품목명으로 매핑
+      var VENUE_TITLES = {
+        cablecar:    'Balwangsan Cable Car',
+        helmet:      'Helmet Rental',
+        lift:        'Lift Pass',
+        rental:      'Equipment Rental',
+        skiLesson:   'Ski Lesson',
+        boardLesson: 'Snowboard Lesson',
+        sled:        'Snow Sledding',
+        anifore:     'Anifore',
+        inart:       'INART',
+        waterpark:   'Water Park',
+        chalet:      'The Chalet Breakfast',
+        sauna:       'Sauna'
+      };
+
+      // 리프트·렌탈·헬멧(패키지 [Lift]/[Rental]/[Helmet] 포함)은 대인/소인 구분 없음 — (Adult)/(Child) 부기·유지 금지
+      var AGE_EXEMPT_KEYS = { lift: 1, rental: 1, helmet: 1 };
+
+      // 일반 문구 제목 여부 — 'Mona Yongpyong Ticket', 'Ticket', 'Voucher' 등 (뒤 괄호 태그는 무시)
+      function isGenericEnTitle(en) {
+        var s = String(en === null || en === undefined ? '' : en).trim();
+        if (!s) return true;
+        return /^(?:mona\s*yongpyong\s*(?:ticket|pass)|ticket|voucher|mobile\s*ticket)(?:\s*\([^\)]*\))?$/i.test(s);
+      }
+
+      // 대인/소인 판별 — 한글 원문 우선, 없으면 영문 원문
+      function ageGroupOf(it) {
+        if (!it) return '';
+        var ko = String(it.item || '');
+        if (/대인|성인/.test(ko)) return 'Adult';
+        if (/소인|어린이|유아/.test(ko)) return 'Child';
+        var en = String(it.itemEn || '');
+        if (/\badult\b/i.test(en)) return 'Adult';
+        if (/\bchild(?:ren)?\b/i.test(en) || /\bkids?\b/i.test(en)) return 'Child';
+        return '';
+      }
+
+      // 영문 제목에 (Adult)/(Child) 부기 — 리프트·렌탈·헬멧은 붙이지 않고 기존 표기도 제거
+      function applyAgeTag(en, it, venueKey) {
+        var out = String(en === null || en === undefined ? '' : en).trim();
+        if (venueKey && AGE_EXEMPT_KEYS[venueKey]) {
+          out = out.replace(/\s*\(\s*adult\s*\)/ig, '').replace(/\s*\(\s*(?:child(?:ren)?|kids?)\s*\)/ig, '');
+          return out.trim();
+        }
+        var g = ageGroupOf(it);
+        if (!g || !out) return out;
+        if (g === 'Adult' && /\(\s*adult\s*\)/i.test(out)) return out;
+        if (g === 'Child' && /\(\s*(?:child(?:ren)?|kids?)\s*\)/i.test(out)) return out;
+        return out + ' (' + g + ')';
+      }
+
+      // 티켓 영문 제목 — 강습명 우선 → 일반 문구면 공식 품목명 → 대인/소인 부기
+      function titleEnOf(it) {
+        if (!it) return '';
+        var off = officialVenue(it);
+        var key = off ? off.key : '';
+        var en = String(itemEnText(it.item, it.itemEn) || '').trim();
+        if (isGenericEnTitle(en)) en = (key && VENUE_TITLES[key]) ? VENUE_TITLES[key] : '';
+        return applyAgeTag(en, it, key);
+      }
+
+      // 장소 표시 정보 { en, ko } — 공식 매핑 우선, 없으면 기존 venue 표시 규칙
+      function placeInfo(it) {
+        var off = officialVenue(it);
+        if (off) return { en: off.en, ko: off.ko };
+        var v = String(it && it.venue || '').trim();
+        if (!v) return { en: '-', ko: '' };
         var m = v.match(/^(.+?)\s*[\(（]\s*(.+?)\s*[\)）]\s*$/);
         var ko = m ? m[1].trim() : v;
         var en = m ? m[2].trim() : '';
         var isSchool = /스쿨|스키학교|보드학교/.test(v) || /school desk/i.test(v);
         if (isSchool) {
-          if (isBoardLesson(item, itemEn)) return pairHtml('Snowboard School Desk', '보드학교');
-          if (/스키|ski/i.test(String(item || '') + ' ' + String(itemEn || ''))) return pairHtml('Ski School Desk', '스키학교');
-          return pairHtml(en || 'Ski & Snowboard School Desk', ko || '스키·보드 스쿨 카운터');
+          if (isBoardLesson(it.item, it.itemEn)) return { en: 'Snowboard School Desk', ko: '보드학교' };
+          if (/스키|ski/i.test(String(it.item || '') + ' ' + String(it.itemEn || ''))) return { en: 'Ski School Desk', ko: '스키학교' };
+          return { en: en || 'Ski & Snowboard School Desk', ko: ko || '스키·보드 스쿨 카운터' };
         }
-        if (en && ko) return pairHtml(en, ko);
-        return pairHtml(v, '');
+        if (en && ko) return { en: en, ko: ko };
+        return { en: v, ko: '' };
+      }
+      // <<< VENUE_MAP_END
+
+      // 장소 문자열 — 대시 뒤 줄바꿈 방지(대시+다음 단어를 nowrap으로 묶음)
+      function placeBreakSafe(s) {
+        var h = esc(s);
+        h = h.replace(/\b([A-Za-z]+)\s+(\d+(?:F)?)\b/g, '$1&nbsp;$2');
+        return h.replace(/([–—])\s+(\S+)/g, '<span class="nw">$1&nbsp;$2</span>');
+      }
+
+      // Place 행 — 영문 메인 + 작은 한글 병기, 긴 장소는 균형 줄바꿈 + 12px/1.28
+      function placeHtml(it) {
+        var p = placeInfo(it);
+        var enRaw = String(p.en || '').trim(), koRaw = String(p.ko || '').trim();
+        if (!enRaw && !koRaw) return '';
+        var longCls = String(enRaw || koRaw).length > 36 ? ' v-main--long' : '';
+        if (!koRaw || enRaw === koRaw) {
+          return '<span class="v-main v-main--place' + longCls + '">' + placeBreakSafe(enRaw || koRaw) + '</span>';
+        }
+        return '<span class="v-main v-main--place' + longCls + '">' + placeBreakSafe(enRaw) + '</span><span class="v-sub v-sub--place">' + esc(koRaw) + '</span>';
       }
 
       function renderTickets(data) {
@@ -423,7 +596,7 @@
         for (var t = 0; t < total; t++) {
           var it = tickets[t];
           var koTitle = String(it.item || '').trim();
-          var enTitle = String(itemEnText(it.item, it.itemEn) || '').trim();
+          var enTitle = String(titleEnOf(it) || '').trim();
           // 스키·보드 강습에만: 제목 시간대(오전/오후/주간/종일/야간) + People 행
           var lesson = isLessonItem(it.item, it.itemEn);
           var lt = lesson ? lessonTimeLabels(it.lessonTime || it.lessonTimeKo || it.time, it.lessonTimeEn) : null;
@@ -465,6 +638,8 @@
           var timeRange = lesson ? lessonTimeRange(timeSrc, timeFallback) : '';
           var dateHtml = dateText ? pairHtml(dateText, timeRange, 'v-date', 'v-time') : '';
           var dateValCls = DATE_STACKED ? 't-v t-v--stack' : 't-v';
+          var placeInfoRaw = placeInfo(it);
+          var guidePlace = placeInfoRaw.en || placeInfoRaw.ko || '';
           html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
             '<div class="t-head">' + (total > 1 ? '<div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div>' : '') + '<div class="t-item">' + titleHtml + '</div></div>' +
             '<div class="t-rows' + (lesson ? ' t-rows--lesson' : '') + '">' +
@@ -473,17 +648,20 @@
               (issued
                 ? '<div class="t-row"><span class="t-k">Issued</span><span class="t-v">' + esc(issued) + '</span></div>'
                 : '<div class="t-row"><span class="t-k">Agency</span><span class="t-v">' + agencyHtml(agency) + '</span></div>') +
-              '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it.venue, it.item, it.itemEn) + '</span></div>' +
+              '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it) + '</span></div>' +
               (dateHtml ? '<div class="t-row"><span class="t-k">Date</span><span class="' + dateValCls + '">' + dateHtml + '</span></div>' : '') +
               (peopleHtml ? '<div class="t-row"><span class="t-k">People</span><span class="t-v">' + peopleHtml + '</span></div>' : '') +
               (langHtml ? '<div class="t-row"><span class="t-k">Language</span><span class="t-v">' + langHtml + '</span></div>' : '') +
             '</div>' +
+            '<div class="sp"></div>' +
             '<div class="bc-box"><div class="bc-svg" data-bc="' + esc(it.barcode) + '"></div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
+            '<div class="sp"></div>' +
             '<div class="guide"><div class="g-title">Ticket Locations &amp; Guide</div><ul class="g-list">' +
-              '<li>Please scan the barcode above at the designated place. (1 entry / use only)</li>' +
-              '<li>Increase your screen brightness for faster scanning.</li>' +
-              '<li>For changes or cancellations, please contact the travel agency where you booked. Cancelled tickets cannot be used.</li>' +
-              (total > 1 ? '<li>If you have multiple tickets, use the [Prev] / [Next] buttons below to view each barcode.</li>' : '') +
+              '<li>Please visit the designated location for each ticket type and present your ticket for use.</li>' +
+              '<li class="g-at">Present this ticket at: <b>' + placeBreakSafe(guidePlace) + '</b></li>' +
+              '<li>Increase screen brightness for faster scanning.</li>' +
+              '<li>For changes or cancellations, contact the agency where you booked. Cancelled tickets cannot be used.</li>' +
+              (total > 1 ? '<li>Multiple tickets: use [Prev] / [Next] below to view each barcode.</li>' : '') +
             '</ul></div>' +
             '<div class="sp"></div>' +
           '</div></div>';
