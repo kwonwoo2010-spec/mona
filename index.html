@@ -31,23 +31,27 @@
     .t-time{white-space:nowrap}
     .t-count{float:right;margin:2px 0 -9px 10px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:4px 9px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
     .t-rows{padding:0 16px;flex:none}
-    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:2px 0;font-size:13px;border-bottom:1px solid #f0f4fa}
+    .t-rows--lesson .t-row{padding:3px 0}
+    .t-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px solid #f0f4fa}
     .t-row:last-child{border-bottom:0}
-    .t-k{color:#64748b;font-weight:600;white-space:nowrap;padding-top:1px;line-height:1.3}
-    .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0}
-    .v-ko{display:block;line-height:1.3}
-    .v-ko.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:800}
-    .v-en{display:block;font-size:11px;font-weight:500;color:#64748b;margin-top:1px;line-height:1.28}
-    .bc-box{margin:auto 10px 0;padding:8px 8px 8px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+    .t-k{color:#64748b;font-weight:600;white-space:nowrap;line-height:1.3;flex:none}
+    /* v3: 영문 굵게(왼쪽) + 작은 한글 연하게(오른쪽) 한 줄 인라인 — 긴 값은 flex-wrap으로 오른쪽 정렬 유지 */
+    .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 5px}
+    .v-main{color:#0f172a;font-weight:700;font-size:13px;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
+    .v-main.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:800}
+    .v-sub{font-size:11px;font-weight:500;color:#64748b;line-height:1.3;min-width:0;max-width:100%;overflow-wrap:break-word}
+    .v-sub.v-time{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:.005em;line-height:1.24;font-weight:600;color:#64748b}
+    .t-v--stack{flex-direction:column;align-items:flex-end;gap:1px}
+    .bc-box{margin:auto 10px 0;padding:11px 8px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
     .bc-svg{flex:none;display:flex;align-items:center;justify-content:center;min-height:0}
     .bc-svg svg{display:block;max-width:100%;height:auto;fill:#111827;shape-rendering:crispEdges}
     .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:17.5px;font-weight:800;letter-spacing:2.5px;margin-top:5px;color:#111827;flex:none;line-height:1.2}
-    .bc-cap{text-align:center;font-size:10.8px;color:#64748b;margin-top:2px;line-height:1.32;flex:none;text-wrap:pretty}
-    .guide{margin:auto 10px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:7px 12px 8px;font-size:11.5px;line-height:1.42;color:#334155;flex:none;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
-    .g-title{font-weight:800;color:#1d4ed8;font-size:11.5px;letter-spacing:.01em;margin-bottom:2px}
+    .bc-cap{text-align:center;font-size:10.8px;color:#64748b;margin-top:3px;line-height:1.32;flex:none;text-wrap:pretty}
+    .guide{margin:auto 10px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:10px 13px 11px;font-size:11.6px;line-height:1.46;color:#334155;flex:none;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+    .g-title{font-weight:800;color:#1d4ed8;font-size:11.6px;letter-spacing:.01em;margin-bottom:3px}
     .g-list{margin:0;padding-left:14px}
     .g-list li{margin:0;text-wrap:pretty}
-    .sp{height:4px;flex:none}
+    .sp{height:10px;flex:none}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 0;flex:none}
     .nav-btn{border:1px solid #cbd5e1;background:#fff;color:#0b2a5b;font-family:inherit;font-weight:700;font-size:13.5px;border-radius:12px;padding:10px;min-width:108px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;letter-spacing:.01em}
     .nav-btn:active{background:#eef3ff}
@@ -65,7 +69,10 @@
       .top{padding:26px 22px 66px}
       .t-head{padding:16px 20px 12px}
       .t-rows{padding:6px 20px 0}
-      .t-row{padding:7px 0;font-size:13.5px}
+      .t-row{padding:8px 0;font-size:13.5px}
+      .t-rows--lesson .t-row{padding:7px 0}
+      .v-main{font-size:13.5px}
+      .v-sub{font-size:11.5px}
       .bc-box{padding:14px 8px 12px}
       .guide{padding:12px 15px;font-size:12.3px;line-height:1.5}
       .sp{height:10px}
@@ -152,6 +159,7 @@
 
       var BC_QUIET = 10;   // quiet zone: 10 modules each side (Code128 spec)
       var BC_HEIGHT = 90;  // fixed bar height (CSS px) for every ticket
+      var DATE_STACKED = true;  // Date 값: true=날짜 위·시간 아래(2줄) / false=한 줄 인라인
 
       // Code128B module pattern in integer module units (bars: [startModule, widthModule])
       function code128Modules(text) {
@@ -210,28 +218,30 @@
         return { name: g, nationality: nat };
       }
 
-      // 영문 메인(굵게) + 작은 회색 한글 병기
-      function twoLineHtml(en, ko) {
+      // v3: 영문 메인(굵게) + 작은 한글 병기 — 오른쪽 한 줄 인라인 (t-v 안에서 flex-wrap·flex-end 정렬)
+      function pairHtml(en, ko, clsMain, clsSub) {
         var a = String(en || '').trim(), b = String(ko || '').trim();
         if (!a && !b) return '';
-        if (!b || a === b) return '<span class="v-ko">' + esc(a || b) + '</span>';
-        return '<span class="v-ko">' + esc(a) + '</span><span class="v-en">' + esc(b) + '</span>';
+        var c1 = clsMain ? ' ' + clsMain : '';
+        if (!b || a === b) return '<span class="v-main' + c1 + '">' + esc(a || b) + '</span>';
+        var c2 = clsSub ? ' ' + clsSub : '';
+        return '<span class="v-main' + c1 + '">' + esc(a) + '</span><span class="v-sub' + c2 + '">' + esc(b) + '</span>';
       }
 
       function nationalityHtml(nat) {
         var v = String(nat || '').trim();
         if (!v) return '';
-        if (NATION_KO_EN[v]) return twoLineHtml(NATION_KO_EN[v], v);
-        return twoLineHtml(v, '');
+        if (NATION_KO_EN[v]) return pairHtml(NATION_KO_EN[v], v);
+        return pairHtml(v, '');
       }
 
       function agencyHtml(agency) {
         var raw = String(agency || '').trim();
         if (!raw) return '-';
         var key = raw.replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, ' ').trim();
-        if (AGENCY_MAP[key]) return twoLineHtml(AGENCY_MAP[key][0], AGENCY_MAP[key][1]);
-        if (key.replace(/\s+/g, '') === '트레이지(독립몰)') return twoLineHtml('MONA YongPyong', '');
-        return twoLineHtml(raw, '');
+        if (AGENCY_MAP[key]) return pairHtml(AGENCY_MAP[key][0], AGENCY_MAP[key][1]);
+        if (key.replace(/\s+/g, '') === '트레이지(독립몰)') return pairHtml('MONA YongPyong', '');
+        return pairHtml(raw, '');
       }
 
       function isBoardLesson(item, itemEn) {
@@ -278,6 +288,24 @@
         else { en = en || src; }
         if (!en && !ko) return null;
         return { en: en, ko: ko };
+      }
+
+      // 강습 시간 원문('주간(총 4시간: 10:00~12:00 / 14:00~16:00)' 등)에서 시:분 범위만 추출·정규화
+      // → '10:00–12:00 / 14:00–16:00' (물결 ~는 en dash –로, 숫자 없는 '오전'/'오후' 등은 '')
+      function lessonTimeRange(raw) {
+        var s = String(raw === null || raw === undefined ? '' : raw);
+        if (!s) return '';
+        var re = /(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:~|∼|〜|～|–|—|−|-|to)\s*(\d{1,2})\s*[:：]\s*(\d{2})/gi;
+        var out = [], m;
+        while ((m = re.exec(s)) !== null) {
+          var h1 = parseInt(m[1], 10), m1 = parseInt(m[2], 10);
+          var h2 = parseInt(m[3], 10), m2 = parseInt(m[4], 10);
+          if (h1 > 23 || h2 > 24 || m1 > 59 || m2 > 59) continue;
+          if (h2 === 24 && m2 > 0) continue;
+          var end = (h2 === 24) ? '24:00' : pad2(h2) + ':' + pad2(m2);
+          out.push(pad2(h1) + ':' + pad2(m1) + '–' + end);
+        }
+        return out.join(' / ');
       }
 
       // 강습 지정일 — lessonDate 우선, 없으면 date. 'YYYY-MM-DD'로 정규화 (없으면 '')
@@ -348,12 +376,12 @@
         var en = m ? m[2].trim() : '';
         var isSchool = /스쿨|스키학교|보드학교/.test(v) || /school desk/i.test(v);
         if (isSchool) {
-          if (isBoardLesson(item, itemEn)) return twoLineHtml('Snowboard School Desk', '보드학교');
-          if (/스키|ski/i.test(String(item || '') + ' ' + String(itemEn || ''))) return twoLineHtml('Ski School Desk', '스키학교');
-          return twoLineHtml(en || 'Ski & Snowboard School Desk', ko || '스키·보드 스쿨 카운터');
+          if (isBoardLesson(item, itemEn)) return pairHtml('Snowboard School Desk', '보드학교');
+          if (/스키|ski/i.test(String(item || '') + ' ' + String(itemEn || ''))) return pairHtml('Ski School Desk', '스키학교');
+          return pairHtml(en || 'Ski & Snowboard School Desk', ko || '스키·보드 스쿨 카운터');
         }
-        if (en && ko) return twoLineHtml(en, ko);
-        return twoLineHtml(v, '');
+        if (en && ko) return pairHtml(en, ko);
+        return pairHtml(v, '');
       }
 
       function renderTickets(data) {
@@ -388,7 +416,8 @@
             : (it.guests !== undefined ? it.guests
               : (it.lessonPeople !== undefined ? it.lessonPeople : it.headcount));
           var ppl = lesson ? peopleCount(pplRaw) : 0;
-          var peopleHtml = ppl ? twoLineHtml(ppl + (ppl === 1 ? ' Guest' : ' Guests'), ppl + '명') : '';
+          // 티켓 1장 = 1강사·1팀 기준 → '1 Team · N Guests' / '1팀 · N명'
+          var peopleHtml = ppl ? pairHtml('1 Team · ' + ppl + (ppl === 1 ? ' Guest' : ' Guests'), '1팀 · ' + ppl + '명') : '';
           // 스키·보드 강습에만: 강습 언어(Language) 행 — lessonLang 우선, 없으면 lang / language
           var langRaw = '';
           if (lesson) {
@@ -400,7 +429,7 @@
             if (lg !== undefined && lg !== null) langRaw = lg;
           }
           var langLab = lessonLangLabels(langRaw);
-          var langHtml = langLab ? twoLineHtml(langLab.en, langLab.ko) : '';
+          var langHtml = langLab ? pairHtml(langLab.en, langLab.ko) : '';
           // 스키·보드 강습에만: 지정일(Date) 행 — lessonDate 우선, 없으면 date
           var dateRaw = '';
           if (lesson) {
@@ -409,17 +438,21 @@
               : ((it.date !== undefined && it.date !== null) ? it.date : '');
           }
           var dateText = normalizeLessonDate(dateRaw);
-          var dateHtml = dateText ? '<span class="v-ko v-date">' + esc(dateText) + '</span>' : '';
+          // Date: 실제 수업 시간(lessonTime 안의 시:분 범위) — 숫자 없는 '오전'/'오후' 등은 생략
+          var timeSrc = String(it.lessonTime || it.lessonTimeKo || it.time || it.lessonTimeEn || '');
+          var timeRange = lesson ? lessonTimeRange(timeSrc) : '';
+          var dateHtml = dateText ? pairHtml(dateText, timeRange, 'v-date', 'v-time') : '';
+          var dateValCls = DATE_STACKED ? 't-v t-v--stack' : 't-v';
           html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
             '<div class="t-head">' + (total > 1 ? '<div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div>' : '') + '<div class="t-item">' + titleHtml + '</div></div>' +
-            '<div class="t-rows">' +
+            '<div class="t-rows' + (lesson ? ' t-rows--lesson' : '') + '">' +
               '<div class="t-row"><span class="t-k">Name</span><span class="t-v">' + esc(guestInfo.name) + '</span></div>' +
               (guestInfo.nationality ? '<div class="t-row"><span class="t-k">Nationality</span><span class="t-v">' + nationalityHtml(guestInfo.nationality) + '</span></div>' : '') +
               (issued
                 ? '<div class="t-row"><span class="t-k">Issued</span><span class="t-v">' + esc(issued) + '</span></div>'
                 : '<div class="t-row"><span class="t-k">Agency</span><span class="t-v">' + agencyHtml(agency) + '</span></div>') +
               '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it.venue, it.item, it.itemEn) + '</span></div>' +
-              (dateHtml ? '<div class="t-row"><span class="t-k">Date</span><span class="t-v">' + dateHtml + '</span></div>' : '') +
+              (dateHtml ? '<div class="t-row"><span class="t-k">Date</span><span class="' + dateValCls + '">' + dateHtml + '</span></div>' : '') +
               (peopleHtml ? '<div class="t-row"><span class="t-k">People</span><span class="t-v">' + peopleHtml + '</span></div>' : '') +
               (langHtml ? '<div class="t-row"><span class="t-k">Language</span><span class="t-v">' + langHtml + '</span></div>' : '') +
             '</div>' +
