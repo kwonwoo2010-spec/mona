@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MONA YongPyong PASS</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#e9eef6;color:#0f172a;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",Arial,sans-serif}
+    .wrap{max-width:460px;margin:0 auto;height:100vh;height:100dvh;background:#f3f6fb;display:flex;flex-direction:column;padding-bottom:max(10px, env(safe-area-inset-bottom))}
+    .top{background:linear-gradient(160deg,#0b2a5b 0%,#123f86 55%,#1d5bbf 100%);padding:18px 22px 48px;color:#fff;position:relative;overflow:hidden;flex:none}
+    .top:after{content:"";position:absolute;right:0;top:0;width:84px;height:84px;border-bottom-left-radius:84px;background:#1d5bbf}
+    .brand-s,.brand-t,.brand-sub{position:relative;z-index:1}
+    .brand-s{font-size:12.5px;letter-spacing:3.5px;font-weight:700;opacity:.9}
+    .brand-t{font-size:clamp(21px, 6.6vw, 28px);font-weight:900;letter-spacing:.3px;margin-top:4px;line-height:1.1;white-space:nowrap}
+    .brand-sub{font-size:12.5px;opacity:.88;margin-top:5px}
+    #content{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+    .card-wrap{padding:0 16px;position:relative;flex:none}
+    #content > .card-wrap{margin-top:-24px}
+    .ticket-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+    .ticket{background:#fff;border-radius:22px;box-shadow:0 14px 36px rgba(11,31,58,.16);overflow:hidden;border:1px solid #e3eaf5;flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+    .t-head{padding:14px 18px 11px;border-bottom:1px dashed #c9d6e8;position:relative;flex:none}
+    .t-item{font-size:21px;font-weight:900;color:#0b2a5b;line-height:1.25;word-break:keep-all;padding-right:96px}
+    .t-item-en{font-size:12.5px;font-weight:700;color:#475569;margin-top:3px;line-height:1.3}
+    .t-count{position:absolute;right:14px;top:15px;font-size:11.5px;font-weight:800;color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:5px 10px;white-space:nowrap}
+    .t-rows{padding:2px 18px 0;flex:none}
+    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:5px 0;font-size:13.5px;border-bottom:1px solid #f0f4fa}
+    .t-row:last-child{border-bottom:0}
+    .t-k{color:#64748b;font-weight:700;white-space:nowrap;padding-top:1px}
+    .t-v{color:#0f172a;font-weight:800;text-align:right;word-break:break-word}
+    .v-ko{display:block;line-height:1.3}
+    .v-en{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-top:1px;line-height:1.3}
+    .bc-box{margin:6px 14px 0;padding:10px 12px 10px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+    .bc-svg{flex:1 1 auto;display:flex;align-items:stretch;min-height:56px}
+    .bc-svg svg{width:100%;height:100%;min-height:56px;max-height:220px;display:block;fill:#111827;shape-rendering:crispEdges}
+    .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:18.5px;font-weight:800;letter-spacing:3px;margin-top:6px;color:#111827;flex:none}
+    .bc-cap{text-align:center;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.35;flex:none}
+    .guide{margin:8px 14px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:14px;padding:9px 13px;font-size:12px;line-height:1.45;color:#334155;flex:none}
+    .g-title{font-weight:900;color:#1d4ed8;font-size:12.5px;margin-bottom:3px}
+    .g-list{margin:0;padding-left:16px}
+    .g-list li{margin:1px 0}
+    .sp{height:6px;flex:none}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 0;flex:none}
+    .nav-btn{border:1px solid #cbd5e1;background:#fff;color:#0b2a5b;font-weight:800;font-size:13.5px;border-radius:12px;padding:11px 10px;min-width:112px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .nav-btn:disabled{opacity:.4;cursor:default}
+    .nav-pos{font-size:13.5px;font-weight:900;color:#0b2a5b;letter-spacing:.4px}
+    .foot{text-align:center;font-size:10.5px;color:#64748b;margin-top:6px;padding:0 18px;line-height:1.5;flex:none}
+    .empty{background:#fff;border-radius:22px;padding:34px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,31,58,.08);border:1px solid #e3eaf5}
+    .empty b{display:block;font-size:17px;color:#0b2a5b;margin-bottom:8px}
+    .empty span{font-size:13px;color:#64748b;line-height:1.6}
+    .spinner{width:30px;height:30px;border:3px solid #dbeafe;border-top-color:#1d4ed8;border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (min-width:560px){
+      body{padding:26px 0}
+      .wrap{height:auto;min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px);border-radius:32px;box-shadow:0 22px 60px rgba(11,31,58,.18);overflow:hidden}
+      .top{padding:26px 22px 66px}
+      .t-head{padding:17px 20px 13px}
+      .t-rows{padding:8px 20px 0}
+      .t-row{padding:8px 0}
+      .bc-box{padding:14px 14px 12px}
+      .guide{padding:12px 15px;font-size:12.3px;line-height:1.5}
+      .sp{height:10px}
+      .nav{padding:12px 16px 2px}
+    }
+    @media (max-width:360px){
+      .t-item{font-size:18px;padding-right:88px}
+      .nav-btn{min-width:96px;font-size:12px;padding:10px 8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand-t">MONA YongPyong PASS</div>
+      <div class="brand-sub">Mobile Ticket · E-Voucher</div>
+    </div>
+
+    <div id="content">
+      <div class="card-wrap">
+        <div class="empty" style="margin-top:18px;">
+          <div class="spinner"></div>
+          <b>Loading Ticket...</b>
+          <span>Retrieving your mobile pass.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">Please present this barcode at the designated venue upon entry.<br>MONA YongPyong PASS</div>
+  </div>
+
+  <script>
+    (function () {
+      var GAS_API_BASE = 'https://script.google.com/macros/s/AKfycbznuOHxrYbRox-62HDpCb6npfyAMyb40v2Qd0D2jcNSwmLHDT_HCwV8eZrZddJFqN70YQ/exec';
+
+      var CODE128_PATTERNS = [
+        '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+        '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+        '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+        '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+        '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+        '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+        '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+        '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+        '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+        '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+        '114131','311141','411131','211412','211214','211232','2331112'
+      ];
+
+      // 거래처: 영문 메인 + 작은 회색 한글 병기
+      var AGENCY_MAP = {
+        '트레이지 (독립몰)': ['TRAZY', '트레이지 (독립몰)'],
+        '트레이지 (TZ)': ['TRAZY', '트레이지 (TZ)'],
+        '트레이지': ['TRAZY', '트레이지'],
+        '로얄여행사': ['Royal Travel', '로얄여행사'],
+        '플러스플래너': ['Plus Planner', '플러스플래너'],
+        '트래블픽': ['Travel Pick', '트래블픽'],
+        '제인디엠씨코리아': ['Jane DMC Korea', '제인디엠씨코리아']
+      };
+
+      // 한국어 국적 → 영문 병기
+      var NATION_KO_EN = {
+        '호주': 'Australia', '대만': 'Taiwan', '중국': 'China', '홍콩': 'Hong Kong',
+        '마카오': 'Macau', '일본': 'Japan', '싱가포르': 'Singapore', '말레이시아': 'Malaysia',
+        '태국': 'Thailand', '베트남': 'Vietnam', '필리핀': 'Philippines', '인도네시아': 'Indonesia',
+        '인도': 'India', '미국': 'United States', '캐나다': 'Canada', '영국': 'United Kingdom',
+        '프랑스': 'France', '독일': 'Germany', '뉴질랜드': 'New Zealand', '몽골': 'Mongolia',
+        '러시아': 'Russia', '카자흐스탄': 'Kazakhstan'
+      };
+
+      function esc(v) {
+        return String(v === null || v === undefined ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function code128bSvg(text, h) {
+        var s = String(text || '');
+        var vals = [104];
+        var sum = 104;
+        for (var i = 0; i < s.length; i++) {
+          var code = s.charCodeAt(i);
+          if (code < 32 || code > 127) code = 32;
+          var val = code - 32;
+          vals.push(val);
+          sum += val * (i + 1);
+        }
+        vals.push(sum % 103);
+        vals.push(106);
+
+        var mods = 0;
+        var bars = [];
+        for (var j = 0; j < vals.length; j++) {
+          var pat = CODE128_PATTERNS[vals[j]] || '';
+          for (var k = 0; k < pat.length; k++) {
+            var w = parseInt(pat.charAt(k), 10);
+            if (k % 2 === 0) bars.push([mods, w]);
+            mods += w;
+          }
+        }
+        var q = 10;
+        var total = mods + q * 2;
+        var hh = h || 70;
+        var rects = '';
+        for (var b = 0; b < bars.length; b++) {
+          rects += '<rect x="' + (bars[b][0] + q) + '" y="0" width="' + bars[b][1] + '" height="' + hh + '"/>';
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + hh + '" preserveAspectRatio="none" fill="#111827" role="img" aria-label="Code128 ' + esc(s) + '">' + rects + '</svg>';
+      }
+
+      function renderError(title, msg) {
+        document.getElementById('content').innerHTML =
+          '<div class="card-wrap"><div class="empty" style="margin-top:18px;"><b>' + esc(title) + '</b><span>' + esc(msg) + '</span></div></div>';
+      }
+
+      // "YUSHAN SUN [TAIWAN]" → 이름 / 국적 분리
+      function splitGuest(guest) {
+        var g = String(guest === null || guest === undefined ? '' : guest).trim();
+        var nat = '';
+        var m = g.match(/^(.*?)\s*[\[\(（【]\s*([^\[\]\(\)（）【】]{1,30})\s*[\]\)）】]\s*$/);
+        if (m && m[1].trim()) { g = m[1].trim(); nat = m[2].trim(); }
+        return { name: g, nationality: nat };
+      }
+
+      // 영문 메인(굵게) + 작은 회색 한글 병기
+      function twoLineHtml(en, ko) {
+        var a = String(en || '').trim(), b = String(ko || '').trim();
+        if (!a && !b) return '';
+        if (!b || a === b) return '<span class="v-ko">' + esc(a || b) + '</span>';
+        return '<span class="v-ko">' + esc(a) + '</span><span class="v-en">' + esc(b) + '</span>';
+      }
+
+      function nationalityHtml(nat) {
+        var v = String(nat || '').trim();
+        if (!v) return '';
+        if (NATION_KO_EN[v]) return twoLineHtml(NATION_KO_EN[v], v);
+        return twoLineHtml(v, '');
+      }
+
+      function agencyHtml(agency) {
+        var v = String(agency || '').trim();
+        if (!v) return '-';
+        if (AGENCY_MAP[v]) return twoLineHtml(AGENCY_MAP[v][0], AGENCY_MAP[v][1]);
+        return twoLineHtml(v, '');
+      }
+
+      function isBoardLesson(item, itemEn) {
+        var it = String(item || '');
+        if (/보드/.test(it)) return true;
+        if (/스키/.test(it)) return false;
+        var en = String(itemEn || '');
+        return /snowboard/i.test(en) && !/ski\s*\/\s*snowboard/i.test(en);
+      }
+
+      // 스키 강습 → Ski Lesson, 보드 강습 → Snowboard Lesson
+      function itemEnText(item, itemEn) {
+        var it = String(item || '').trim();
+        var en = String(itemEn || '').trim();
+        if (/스키\s*(강습|레슨)/.test(it)) return 'Ski Lesson';
+        if (/보드\s*(강습|레슨)/.test(it)) return 'Snowboard Lesson';
+        if (/^ski\s*\/\s*snowboard\s*lesson$/i.test(en)) {
+          return /보드/.test(it) ? 'Snowboard Lesson' : 'Ski Lesson';
+        }
+        return en;
+      }
+
+      // Place: 스키학교/보드학교 분리 + 영문 메인·한글 병기
+      function placeHtml(venue, item, itemEn) {
+        var v = String(venue || '').trim();
+        if (!v) return '-';
+        var m = v.match(/^(.+?)\s*[\(（]\s*(.+?)\s*[\)）]\s*$/);
+        var ko = m ? m[1].trim() : v;
+        var en = m ? m[2].trim() : '';
+        var isSchool = /스쿨|스키학교|보드학교/.test(v) || /school desk/i.test(v);
+        if (isSchool) {
+          if (isBoardLesson(item, itemEn)) return twoLineHtml('Snowboard School Desk', '보드학교');
+          if (/스키|ski/i.test(String(item || '') + ' ' + String(itemEn || ''))) return twoLineHtml('Ski School Desk', '스키학교');
+          return twoLineHtml(en || 'Ski & Snowboard School Desk', ko || '스키·보드 스쿨 카운터');
+        }
+        if (en && ko) return twoLineHtml(en, ko);
+        return twoLineHtml(v, '');
+      }
+
+      function renderTickets(data) {
+        if (!data || !data.ok) {
+          renderError((data && data.title) || 'Ticket Unavailable', (data && data.error) || 'Please check the latest mobile ticket link sent by your travel agency.');
+          return;
+        }
+        var tickets = data.tickets || [];
+        var total = tickets.length;
+        if (!total) {
+          renderError('Ticket Pending', 'Your mobile ticket has not been issued yet. Once issued, you can check it directly via this link.');
+          return;
+        }
+        var guestInfo = splitGuest(data.guest || 'Guest');
+        var agency = data.agency || '-';
+        var issued = String(data.issuedAt || data.issued || '').trim();
+        var html = '';
+        for (var t = 0; t < total; t++) {
+          var it = tickets[t];
+          var enTitle = itemEnText(it.item, it.itemEn);
+          html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
+            '<div class="t-head"><div class="t-item">' + esc(it.item) + (enTitle ? '<div class="t-item-en">' + esc(enTitle) + '</div>' : '') + '</div><div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div></div>' +
+            '<div class="t-rows">' +
+              '<div class="t-row"><span class="t-k">Name</span><span class="t-v">' + esc(guestInfo.name) + '</span></div>' +
+              (guestInfo.nationality ? '<div class="t-row"><span class="t-k">Nationality</span><span class="t-v">' + nationalityHtml(guestInfo.nationality) + '</span></div>' : '') +
+              (issued
+                ? '<div class="t-row"><span class="t-k">Issued</span><span class="t-v">' + esc(issued) + '</span></div>'
+                : '<div class="t-row"><span class="t-k">Agency</span><span class="t-v">' + agencyHtml(agency) + '</span></div>') +
+              '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it.venue, it.item, it.itemEn) + '</span></div>' +
+            '</div>' +
+            '<div class="bc-box"><div class="bc-svg">' + code128bSvg(it.barcode, 70) + '</div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
+            '<div class="guide"><div class="g-title">Ticket Locations &amp; Guide</div><ul class="g-list">' +
+              '<li>Please scan the barcode above at the designated place. (1 entry / use only)</li>' +
+              '<li>Increase your screen brightness for faster scanning.</li>' +
+              '<li>For changes or cancellations, please contact the travel agency where you booked. Cancelled tickets cannot be used.</li>' +
+              (total > 1 ? '<li>If you have multiple tickets, use the [Prev] / [Next] buttons below to view each barcode.</li>' : '') +
+            '</ul></div>' +
+            '<div class="sp"></div>' +
+          '</div></div>';
+        }
+        if (total > 1) {
+          html += '<div class="nav"><button type="button" class="nav-btn" id="btnPrev">&lt; Prev</button>' +
+            '<div class="nav-pos" id="navPos">1 / ' + total + '</div>' +
+            '<button type="button" class="nav-btn" id="btnNext">Next &gt;</button></div>';
+        }
+        document.getElementById('content').innerHTML = html;
+
+        var wraps = document.querySelectorAll('.ticket-wrap');
+        var idx = 0;
+        function show(n) {
+          idx = Math.max(0, Math.min(total - 1, n));
+          for (var i = 0; i < total; i++) wraps[i].style.display = (i === idx) ? 'flex' : 'none';
+          var pos = document.getElementById('navPos');
+          if (pos) pos.textContent = (idx + 1) + ' / ' + total;
+          var bp = document.getElementById('btnPrev'), bn = document.getElementById('btnNext');
+          if (bp) bp.disabled = (idx === 0);
+          if (bn) bn.disabled = (idx === total - 1);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        }
+        var bp = document.getElementById('btnPrev'), bn = document.getElementById('btnNext');
+        if (bp) bp.onclick = function () { show(idx - 1); };
+        if (bn) bn.onclick = function () { show(idx + 1); };
+        var x0 = null;
+        var wrap = document.querySelector('.wrap');
+        wrap.addEventListener('touchstart', function (e) { if (e.touches && e.touches.length === 1) x0 = e.touches[0].clientX; }, { passive: true });
+        wrap.addEventListener('touchend', function (e) {
+          if (x0 === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+          x0 = null;
+        }, { passive: true });
+        show(0);
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var ticketId = (params.get('ticket') || '').trim();
+      var k = (params.get('k') || '').trim();
+      if (!ticketId || !k) {
+        renderError('Invalid Ticket Link', 'The ticket link is invalid. Please check the latest mobile ticket link sent by your travel agency.');
+        return;
+      }
+
+      var url = GAS_API_BASE + '?api=ticket&ticket=' + encodeURIComponent(ticketId) + '&k=' + encodeURIComponent(k);
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (data) { renderTickets(data); })
+        .catch(function () {
+          renderError('Connection Error', 'Could not load ticket details. Please refresh the page or try again.');
+        });
+    })();
+  </script>
+</body>
+</html>
