@@ -5,51 +5,57 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <title>MONA YongPyong PASS</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:#e9eef6;color:#0f172a;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",Arial,sans-serif}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;padding:0;background:#e9eef6;color:#0f172a;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
     .wrap{max-width:460px;margin:0 auto;height:100vh;height:100dvh;background:#f3f6fb;display:flex;flex-direction:column;padding-bottom:max(10px, env(safe-area-inset-bottom))}
-    .top{background:linear-gradient(160deg,#0b2a5b 0%,#123f86 55%,#1d5bbf 100%);padding:18px 22px 48px;color:#fff;position:relative;overflow:hidden;flex:none}
+    .top{background:linear-gradient(160deg,#0b2a5b 0%,#123f86 55%,#1d5bbf 100%);padding:16px 22px 44px;color:#fff;position:relative;overflow:hidden;flex:none}
     .top:after{content:"";position:absolute;right:0;top:0;width:84px;height:84px;border-bottom-left-radius:84px;background:#1d5bbf}
     .brand-s,.brand-t,.brand-sub{position:relative;z-index:1}
-    .brand-s{font-size:12.5px;letter-spacing:3.5px;font-weight:700;opacity:.9}
-    .brand-t{font-size:clamp(21px, 6.6vw, 28px);font-weight:900;letter-spacing:.3px;margin-top:4px;line-height:1.1;white-space:nowrap}
-    .brand-sub{font-size:12.5px;opacity:.88;margin-top:5px}
+    .brand-s{font-size:12px;letter-spacing:3.2px;font-weight:700;opacity:.9;line-height:1.3}
+    .brand-t{font-size:clamp(20px,5.7vw,25px);font-weight:800;letter-spacing:-.02em;margin-top:0;line-height:1.08;white-space:nowrap}
+    .brand-sub{font-size:11.5px;font-weight:500;letter-spacing:.015em;opacity:.86;margin-top:4px;line-height:1.3}
     #content{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
     .card-wrap{padding:0 16px;position:relative;flex:none}
-    #content > .card-wrap{margin-top:-24px}
-    .ticket-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-    .ticket{background:#fff;border-radius:22px;box-shadow:0 14px 36px rgba(11,31,58,.16);overflow:hidden;border:1px solid #e3eaf5;flex:0 0 auto;margin:auto 0;display:flex;flex-direction:column;min-height:0}
-    .t-head{padding:12px 18px 9px;border-bottom:1px dashed #c9d6e8;position:relative;flex:none}
-    .t-item{font-size:21px;font-weight:900;color:#0b2a5b;line-height:1.22;word-break:keep-all}
-    .t-item-en{display:block;font-size:1em;font-weight:900;color:#0b2a5b;line-height:1.22;word-break:keep-all}
-    .t-item-ko{display:block;font-size:12.5px;font-weight:700;color:#475569;margin-top:3px;line-height:1.3;word-break:keep-all}
-    .t-item-ko.t-item-solo{font-size:1em;font-weight:900;color:#0b2a5b;margin-top:0;line-height:1.22}
-    .t-count{float:right;margin:1px 0 3px 10px;font-size:11.5px;font-weight:800;color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:5px 10px;white-space:nowrap}
-    .t-rows{padding:0 18px 0;flex:none}
-    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:3px 0;font-size:13.5px;border-bottom:1px solid #f0f4fa}
+    #content > .card-wrap{margin-top:-22px}
+    .ticket-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:8px 16px 16px}
+    .ticket{background:#fff;border-radius:20px;box-shadow:0 12px 30px rgba(11,31,58,.14);overflow:hidden;border:1px solid #e3eaf5;flex:1 1 auto;margin:0;display:flex;flex-direction:column;min-height:0}
+    .t-head{padding:10px 16px 8px;border-bottom:1px dashed #c9d6e8;position:relative;flex:none}
+    .t-item{font-size:20px;font-weight:800;color:#0b2a5b;line-height:1.16;letter-spacing:-.02em;word-break:keep-all}
+    .t-item-en{display:block;font-size:1em;font-weight:800;color:#0b2a5b;line-height:1.16;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+    .t-item-ko{display:block;font-size:12px;font-weight:600;color:#5b6b82;margin-top:3px;line-height:1.32;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+    .t-item-ko.t-item-solo{font-size:1em;font-weight:800;color:#0b2a5b;margin-top:0;line-height:1.16;letter-spacing:-.02em}
+    .t-time{white-space:nowrap}
+    .t-count{float:right;margin:2px 0 -9px 10px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:4px 9px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .t-rows{padding:0 16px;flex:none}
+    .t-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:2.5px 0;font-size:13px;border-bottom:1px solid #f0f4fa}
     .t-row:last-child{border-bottom:0}
-    .t-k{color:#64748b;font-weight:700;white-space:nowrap;padding-top:1px}
-    .t-v{color:#0f172a;font-weight:800;text-align:right;word-break:break-word}
+    .t-k{color:#64748b;font-weight:600;white-space:nowrap;padding-top:1px;line-height:1.3}
+    .t-v{color:#0f172a;font-weight:700;text-align:right;word-break:keep-all;overflow-wrap:break-word;line-height:1.3;min-width:0}
     .v-ko{display:block;line-height:1.3}
-    .v-en{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-top:1px;line-height:1.3}
-    .bc-box{margin:3px 10px 0;padding:9px 8px 9px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+    .v-ko.v-date{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0;color:#0b2a5b;font-weight:800}
+    .v-en{display:block;font-size:11px;font-weight:500;color:#64748b;margin-top:1px;line-height:1.28}
+    .bc-box{margin:auto 10px 0;padding:8px 8px 8px;border:1px solid #dbe4f0;border-radius:14px;background:#fbfdff;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
     .bc-svg{flex:none;display:flex;align-items:center;justify-content:center;min-height:0}
     .bc-svg svg{display:block;max-width:100%;height:auto;fill:#111827;shape-rendering:crispEdges}
-    .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:18.5px;font-weight:800;letter-spacing:3px;margin-top:6px;color:#111827;flex:none}
-    .bc-cap{text-align:center;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.35;flex:none}
-    .guide{margin:5px 14px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:14px;padding:7px 13px;font-size:12px;line-height:1.42;color:#334155;flex:none}
-    .g-title{font-weight:900;color:#1d4ed8;font-size:12.5px;margin-bottom:3px}
-    .g-list{margin:0;padding-left:16px}
-    .g-list li{margin:0}
+    .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:17.5px;font-weight:800;letter-spacing:2.5px;margin-top:5px;color:#111827;flex:none;line-height:1.2}
+    .bc-cap{text-align:center;font-size:10.8px;color:#64748b;margin-top:2px;line-height:1.32;flex:none;text-wrap:pretty}
+    .guide{margin:auto 10px 0;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:7px 12px 8px;font-size:11.5px;line-height:1.42;color:#334155;flex:none;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+    .g-title{font-weight:800;color:#1d4ed8;font-size:11.5px;letter-spacing:.01em;margin-bottom:2px}
+    .g-list{margin:0;padding-left:14px}
+    .g-list li{margin:0;text-wrap:pretty}
     .sp{height:4px;flex:none}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 0;flex:none}
-    .nav-btn{border:1px solid #cbd5e1;background:#fff;color:#0b2a5b;font-weight:800;font-size:13.5px;border-radius:12px;padding:11px 10px;min-width:112px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .nav-btn{border:1px solid #cbd5e1;background:#fff;color:#0b2a5b;font-family:inherit;font-weight:700;font-size:13.5px;border-radius:12px;padding:10px;min-width:108px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;letter-spacing:.01em}
+    .nav-btn:active{background:#eef3ff}
     .nav-btn:disabled{opacity:.4;cursor:default}
-    .nav-pos{font-size:13.5px;font-weight:900;color:#0b2a5b;letter-spacing:.4px}
+    .nav-pos{font-size:13px;font-weight:700;color:#0b2a5b;letter-spacing:.02em;font-variant-numeric:tabular-nums}
     .foot{text-align:center;font-size:10.5px;color:#64748b;margin-top:6px;padding:0 18px;line-height:1.5;flex:none}
-    .empty{background:#fff;border-radius:22px;padding:34px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,31,58,.08);border:1px solid #e3eaf5}
-    .empty b{display:block;font-size:17px;color:#0b2a5b;margin-bottom:8px}
+    .empty{background:#fff;border-radius:20px;padding:32px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,31,58,.08);border:1px solid #e3eaf5}
+    .empty b{display:block;font-size:16.5px;color:#0b2a5b;margin-bottom:8px}
     .empty span{font-size:13px;color:#64748b;line-height:1.6}
     .spinner{width:30px;height:30px;border:3px solid #dbeafe;border-top-color:#1d4ed8;border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
@@ -57,9 +63,9 @@
       body{padding:26px 0}
       .wrap{height:auto;min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px);border-radius:32px;box-shadow:0 22px 60px rgba(11,31,58,.18);overflow:hidden}
       .top{padding:26px 22px 66px}
-      .t-head{padding:17px 20px 13px}
-      .t-rows{padding:8px 20px 0}
-      .t-row{padding:8px 0}
+      .t-head{padding:16px 20px 12px}
+      .t-rows{padding:6px 20px 0}
+      .t-row{padding:7px 0;font-size:13.5px}
       .bc-box{padding:14px 8px 12px}
       .guide{padding:12px 15px;font-size:12.3px;line-height:1.5}
       .sp{height:10px}
@@ -68,7 +74,14 @@
     @media (max-width:360px){
       .t-item{font-size:18px}
       .t-item-ko{font-size:11.5px}
+      .t-head{padding:10px 16px 8px}
+      .t-rows{padding:0 16px}
       .nav-btn{min-width:96px;font-size:12px;padding:10px 8px}
+    }
+    @media (max-height:820px) and (max-width:559px){
+      .wrap{height:auto;min-height:100vh;min-height:100dvh}
+      #content{flex:0 0 auto}
+      .ticket-wrap{flex:0 0 auto;padding:8px 16px 10px}
     }
   </style>
 </head>
@@ -267,6 +280,45 @@
         return { en: en, ko: ko };
       }
 
+      // 강습 지정일 — lessonDate 우선, 없으면 date. 'YYYY-MM-DD'로 정규화 (없으면 '')
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function normalizeLessonDate(raw) {
+        if (raw === null || raw === undefined) return '';
+        if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) {
+          return raw.getFullYear() + '-' + pad2(raw.getMonth() + 1) + '-' + pad2(raw.getDate());
+        }
+        var s = String(raw).trim();
+        if (!s) return '';
+        if (/T\d{2}:\d{2}/.test(s)) {
+          var d = new Date(s);
+          if (!isNaN(d.getTime())) {
+            try {
+              var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+              var y = '', mo = '', da = '';
+              for (var i = 0; i < parts.length; i++) {
+                if (parts[i].type === 'year') y = parts[i].value;
+                else if (parts[i].type === 'month') mo = parts[i].value;
+                else if (parts[i].type === 'day') da = parts[i].value;
+              }
+              if (y && mo && da) return y + '-' + mo + '-' + da;
+            } catch (e) {}
+          }
+        }
+        var m = s.match(/(\d{4})\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
+        if (m) {
+          var m1 = parseInt(m[2], 10), d1 = parseInt(m[3], 10);
+          if (m1 >= 1 && m1 <= 12 && d1 >= 1 && d1 <= 31) return m[1] + '-' + pad2(m1) + '-' + pad2(d1);
+        }
+        m = s.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?/);
+        if (m) {
+          var m2 = parseInt(m[2], 10), d2 = parseInt(m[3], 10);
+          if (m2 >= 1 && m2 <= 12 && d2 >= 1 && d2 <= 31) return m[1] + '-' + pad2(m2) + '-' + pad2(d2);
+        }
+        m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+        if (m) return m[1] + '-' + m[2] + '-' + m[3];
+        return s;
+      }
+
       // 강습 인원수 — 숫자 또는 '2명' 같은 문자열 → 정수 (없으면 0)
       function peopleCount(raw) {
         if (raw === null || raw === undefined) return 0;
@@ -315,19 +367,28 @@
           // 스키·보드 강습에만: 제목 시간대(오전/오후/주간/종일/야간) + People 행
           var lesson = isLessonItem(it.item, it.itemEn);
           var lt = lesson ? lessonTimeLabels(it.lessonTime || it.lessonTimeKo || it.time, it.lessonTimeEn) : null;
-          var enShown = enTitle ? (enTitle + (lt && lt.en ? ' (' + lt.en + ')' : '')) : '';
-          var koShown = koTitle + (lt && lt.ko ? ' (' + lt.ko + ')' : '');
-          var hasEnTitle = !!enShown && enShown.toLowerCase() !== koShown.toLowerCase();
+          var enTimeHtml = lt && lt.en ? ' <span class="t-time">(' + esc(lt.en) + ')</span>' : '';
+          var koTimeHtml = lt && lt.ko ? ' <span class="t-time">(' + esc(lt.ko) + ')</span>' : '';
+          var hasEnTitle = !!enTitle && enTitle.toLowerCase() !== koTitle.toLowerCase();
           var titleHtml = hasEnTitle
-            ? '<span class="t-item-en">' + esc(enShown) + '</span><span class="t-item-ko">' + esc(koShown) + '</span>'
-            : '<span class="t-item-ko t-item-solo">' + esc(koShown) + '</span>';
+            ? '<span class="t-item-en">' + esc(enTitle) + enTimeHtml + '</span><span class="t-item-ko">' + esc(koTitle) + koTimeHtml + '</span>'
+            : '<span class="t-item-ko t-item-solo">' + esc(koTitle) + koTimeHtml + '</span>';
           var pplRaw = it.people !== undefined ? it.people
             : (it.guests !== undefined ? it.guests
               : (it.lessonPeople !== undefined ? it.lessonPeople : it.headcount));
           var ppl = lesson ? peopleCount(pplRaw) : 0;
           var peopleHtml = ppl ? twoLineHtml(ppl + (ppl === 1 ? ' Guest' : ' Guests'), ppl + '명') : '';
+          // 스키·보드 강습에만: 지정일(Date) 행 — lessonDate 우선, 없으면 date
+          var dateRaw = '';
+          if (lesson) {
+            var ld = it.lessonDate;
+            dateRaw = (ld !== undefined && ld !== null && String(ld).trim() !== '') ? ld
+              : ((it.date !== undefined && it.date !== null) ? it.date : '');
+          }
+          var dateText = normalizeLessonDate(dateRaw);
+          var dateHtml = dateText ? '<span class="v-ko v-date">' + esc(dateText) + '</span>' : '';
           html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
-            '<div class="t-head"><div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div><div class="t-item">' + titleHtml + '</div></div>' +
+            '<div class="t-head">' + (total > 1 ? '<div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div>' : '') + '<div class="t-item">' + titleHtml + '</div></div>' +
             '<div class="t-rows">' +
               '<div class="t-row"><span class="t-k">Name</span><span class="t-v">' + esc(guestInfo.name) + '</span></div>' +
               (guestInfo.nationality ? '<div class="t-row"><span class="t-k">Nationality</span><span class="t-v">' + nationalityHtml(guestInfo.nationality) + '</span></div>' : '') +
@@ -335,6 +396,7 @@
                 ? '<div class="t-row"><span class="t-k">Issued</span><span class="t-v">' + esc(issued) + '</span></div>'
                 : '<div class="t-row"><span class="t-k">Agency</span><span class="t-v">' + agencyHtml(agency) + '</span></div>') +
               '<div class="t-row"><span class="t-k">Place</span><span class="t-v">' + placeHtml(it.venue, it.item, it.itemEn) + '</span></div>' +
+              (dateHtml ? '<div class="t-row"><span class="t-k">Date</span><span class="t-v">' + dateHtml + '</span></div>' : '') +
               (peopleHtml ? '<div class="t-row"><span class="t-k">People</span><span class="t-v">' + peopleHtml + '</span></div>' : '') +
             '</div>' +
             '<div class="bc-box"><div class="bc-svg" data-bc="' + esc(it.barcode) + '"></div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
@@ -374,32 +436,70 @@
 
         var wraps = document.querySelectorAll('.ticket-wrap');
 
-        // 제목 자동 맞춤: 영문 큰 제목이 길어 카드가 내비/풋터를 침범하면 글자를 단계적으로 줄인다
+        // 제목 자동 맞춤: 모든 카드에 같은 제목 글자 크기를 적용해 일관성 유지
+        // 가장 긴 제목이 2줄을 넘거나 카드가 내비/풋터를 침범하면 단계적으로 줄인다
         function fitTitles(allWraps) {
           var navEl = document.querySelector('.nav');
           var footEl = document.querySelector('.foot');
           var i;
+          if (!allWraps.length) return;
+          var maxFs = window.innerWidth <= 360 ? 18 : (window.innerWidth >= 560 ? 22 : 20);
+          var sizes = [];
+          for (var s = maxFs; s >= 15; s -= 0.5) sizes.push(Math.round(s * 10) / 10);
           for (i = 0; i < allWraps.length; i++) allWraps[i].style.display = 'none';
-          for (i = 0; i < allWraps.length; i++) {
-            var w = allWraps[i];
-            w.style.display = 'flex';
-            var limit = (navEl || footEl).getBoundingClientRect().top;
-            var card = w.querySelector('.ticket');
+          function apply(w, fs) {
             var item = w.querySelector('.t-item');
+            if (item) item.style.fontSize = fs + 'px';
             var koo = w.querySelector('.t-item-ko:not(.t-item-solo)');
-            if (card && item) {
-              var fs = 21;
-              item.style.fontSize = fs + 'px';
-              for (var step = 0; step < 8; step++) {
-                var bottom = card.getBoundingClientRect().bottom;
-                if (bottom <= limit - 2) break;
-                if (fs <= 17) break;
-                fs -= 1;
-                item.style.fontSize = fs + 'px';
-                if (koo) koo.style.fontSize = (fs <= 17 ? 11.5 : 12.5) + 'px';
+            if (koo) koo.style.fontSize = Math.max(11, Math.round(fs * 0.6 * 10) / 10) + 'px';
+          }
+          var chosen = sizes[sizes.length - 1];
+          // 시간대 괄호'만' 다음 줄에 외톨이로 떨어졌는지 검사
+          function orphanTime(w, fs) {
+            var title = w.querySelector('.t-item-en') || w.querySelector('.t-item-solo');
+            if (!title) return false;
+            var span = title.querySelector('.t-time');
+            if (!span) return false;
+            var tr = title.getBoundingClientRect(), sr = span.getBoundingClientRect();
+            var lh = fs * 1.16;
+            if (sr.top < tr.top + lh * 0.75) return false;
+            var range = document.createRange();
+            range.selectNodeContents(title);
+            var rects = range.getClientRects();
+            var minL = Infinity, maxR = -Infinity;
+            for (var ri = 0; ri < rects.length; ri++) {
+              if (rects[ri].width > 0 && Math.abs(rects[ri].top - sr.top) < lh * 0.5) {
+                if (rects[ri].left < minL) minL = rects[ri].left;
+                if (rects[ri].right > maxR) maxR = rects[ri].right;
               }
             }
-            w.style.display = 'none';
+            if (!isFinite(minL)) return false;
+            return (maxR - minL) <= sr.width + 4;
+          }
+          for (var si = 0; si < sizes.length; si++) {
+            var fs = sizes[si];
+            var ok = true;
+            for (i = 0; i < allWraps.length; i++) {
+              var w = allWraps[i];
+              w.style.display = 'flex';
+              apply(w, fs);
+              var card = w.querySelector('.ticket');
+              var en = w.querySelector('.t-item-en');
+              var lines = 1;
+              if (en) lines = Math.round(en.getBoundingClientRect().height / (fs * 1.16));
+              var limit = (navEl || footEl).getBoundingClientRect().top;
+              var padB = parseFloat(getComputedStyle(w).paddingBottom) || 0;
+              var cRect = card.getBoundingClientRect();
+              var guideEl = w.querySelector('.guide');
+              var gBottom = guideEl ? guideEl.getBoundingClientRect().bottom : cRect.bottom;
+              if (cRect.bottom > limit - padB + 1 || gBottom > cRect.bottom - 1 || lines > 2 || orphanTime(w, fs)) ok = false;
+              w.style.display = 'none';
+              if (!ok) break;
+            }
+            if (ok) { chosen = fs; break; }
+          }
+          for (i = 0; i < allWraps.length; i++) {
+            apply(allWraps[i], chosen);
           }
         }
         fitTitles(wraps);
@@ -427,6 +527,21 @@
           x0 = null;
         }, { passive: true });
         show(0);
+        // 웹폰트 적용 완료·화면 크기 변경 뒤에도 제목 맞춤을 다시 계산
+        function refit() {
+          var cur = idx;
+          fitTitles(wraps);
+          show(cur);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { refit(); });
+          if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+        }
+        var refitTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(refitTimer);
+          refitTimer = setTimeout(refit, 120);
+        });
       }
 
       var params = new URLSearchParams(window.location.search);
