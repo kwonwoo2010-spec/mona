@@ -290,22 +290,43 @@
         return { en: en, ko: ko };
       }
 
-      // 강습 시간 원문('주간(총 4시간: 10:00~12:00 / 14:00~16:00)' 등)에서 시:분 범위만 추출·정규화
-      // → '10:00–12:00 / 14:00–16:00' (물결 ~는 en dash –로, 숫자 없는 '오전'/'오후' 등은 '')
-      function lessonTimeRange(raw) {
+      // 강습 시간 원문('주간(총 4시간: 10:00~12:00 / 14:00~16:00)', '오전' 등) → '10:00–12:00 / 14:00–16:00'
+      // 1) 원문에 시:분 범위가 있으면 명시 시간 우선으로 그대로 정규화(물결 ~는 en dash –로)
+      // 2) 숫자가 없을 때만 키워드로 기본 시간 매핑(fallback):
+      //    오전/morning/am → 10:00–12:00 · 오후/afternoon/pm → 14:00–16:00
+      //    주간/종일/daytime/full/all day(또는 오전·오후 모두) → 10:00–12:00 / 14:00–16:00
+      function lessonTimeRange(raw, fallback) {
         var s = String(raw === null || raw === undefined ? '' : raw);
-        if (!s) return '';
-        var re = /(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:~|∼|〜|～|–|—|−|-|to)\s*(\d{1,2})\s*[:：]\s*(\d{2})/gi;
-        var out = [], m;
-        while ((m = re.exec(s)) !== null) {
-          var h1 = parseInt(m[1], 10), m1 = parseInt(m[2], 10);
-          var h2 = parseInt(m[3], 10), m2 = parseInt(m[4], 10);
-          if (h1 > 23 || h2 > 24 || m1 > 59 || m2 > 59) continue;
-          if (h2 === 24 && m2 > 0) continue;
-          var end = (h2 === 24) ? '24:00' : pad2(h2) + ':' + pad2(m2);
-          out.push(pad2(h1) + ':' + pad2(m1) + '–' + end);
+        var fb = String(fallback === null || fallback === undefined ? '' : fallback);
+        if (s) {
+          var re = /(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:~|∼|〜|～|–|—|−|-|to)\s*(\d{1,2})\s*[:：]\s*(\d{2})/gi;
+          var out = [], m;
+          while ((m = re.exec(s)) !== null) {
+            var h1 = parseInt(m[1], 10), m1 = parseInt(m[2], 10);
+            var h2 = parseInt(m[3], 10), m2 = parseInt(m[4], 10);
+            if (h1 > 23 || h2 > 24 || m1 > 59 || m2 > 59) continue;
+            if (h2 === 24 && m2 > 0) continue;
+            var end = (h2 === 24) ? '24:00' : pad2(h2) + ':' + pad2(m2);
+            out.push(pad2(h1) + ':' + pad2(m1) + '–' + end);
+          }
+          if (out.length) return out.join(' / ');
+          var byRaw = lessonTimeKeywordRange(s);
+          if (byRaw) return byRaw;
         }
-        return out.join(' / ');
+        return lessonTimeKeywordRange(fb);
+      }
+
+      // 강습 시간대 키워드 → 기본 시간 범위 (숫자 시:분이 없을 때만 사용)
+      function lessonTimeKeywordRange(text) {
+        var key = String(text === null || text === undefined ? '' : text);
+        if (!key.trim()) return '';
+        var hasMorning = /오전|morning|\bam\b|a\.m\./i.test(key);
+        var hasAfternoon = /오후|afternoon|\bpm\b|p\.m\./i.test(key);
+        var hasDaytime = /주간|종일|daytime|full|all\s*day/i.test(key);
+        if (hasDaytime || (hasMorning && hasAfternoon)) return '10:00–12:00 / 14:00–16:00';
+        if (hasMorning) return '10:00–12:00';
+        if (hasAfternoon) return '14:00–16:00';
+        return '';
       }
 
       // 강습 지정일 — lessonDate 우선, 없으면 date. 'YYYY-MM-DD'로 정규화 (없으면 '')
@@ -438,9 +459,10 @@
               : ((it.date !== undefined && it.date !== null) ? it.date : '');
           }
           var dateText = normalizeLessonDate(dateRaw);
-          // Date: 실제 수업 시간(lessonTime 안의 시:분 범위) — 숫자 없는 '오전'/'오후' 등은 생략
+          // Date: 실제 수업 시간 — 시:분 범위 우선, 숫자 없는 '오전'/'오후'/'주간'은 기본 시간으로 보완
           var timeSrc = String(it.lessonTime || it.lessonTimeKo || it.time || it.lessonTimeEn || '');
-          var timeRange = lesson ? lessonTimeRange(timeSrc) : '';
+          var timeFallback = lt ? (lt.ko + ' ' + lt.en) : '';
+          var timeRange = lesson ? lessonTimeRange(timeSrc, timeFallback) : '';
           var dateHtml = dateText ? pairHtml(dateText, timeRange, 'v-date', 'v-time') : '';
           var dateValCls = DATE_STACKED ? 't-v t-v--stack' : 't-v';
           html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
