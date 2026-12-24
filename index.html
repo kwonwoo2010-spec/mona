@@ -582,6 +582,18 @@
           }
         }
         fitTitles(wraps);
+        // ?b=<바코드> — 해당 바코드 카드로 바로 열기 (없거나 일치 항목이 없으면 0번 카드)
+        var startIdx = 0;
+        try {
+          var wantB = String(new URLSearchParams(window.location.search).get('b') || '').replace(/\D+/g, '');
+          if (wantB) {
+            for (var bi = 0; bi < total; bi++) {
+              var bit = tickets[bi] || {};
+              var bDigits = String(bit.barcodeNo || bit.barcode || bit.no || '').replace(/\D+/g, '');
+              if (bDigits && bDigits === wantB) { startIdx = bi; break; }
+            }
+          }
+        } catch (e) {}
         var idx = 0;
         function show(n) {
           idx = Math.max(0, Math.min(total - 1, n));
@@ -605,7 +617,7 @@
           if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
           x0 = null;
         }, { passive: true });
-        show(0);
+        show(startIdx);
         // 웹폰트 적용 완료·화면 크기 변경 뒤에도 제목 맞춤을 다시 계산
         function refit() {
           var cur = idx;
