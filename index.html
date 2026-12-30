@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <title>MONA YongPyong PASS</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
   <style>
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-    body{margin:0;padding:0;background:#e9eef6;color:#0f172a;font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;letter-spacing:-.015em;line-height:1.45;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+    body{margin:0;padding:0;background:#e9eef6;color:#0f172a;font-family:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;line-height:1.45;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
     .wrap{max-width:460px;margin:0 auto;height:100vh;height:100dvh;background:#f3f6fb;display:flex;flex-direction:column;padding-bottom:max(10px, env(safe-area-inset-bottom))}
     .top{background:linear-gradient(160deg,#0b2a5b 0%,#123f86 55%,#1d5bbf 100%);padding:16px 22px 44px;color:#fff;position:relative;overflow:hidden;flex:none}
     .top:after{content:"";position:absolute;right:0;top:0;width:84px;height:84px;border-bottom-left-radius:84px;background:#1d5bbf}
@@ -50,12 +51,13 @@
     .bc-svg svg{display:block;max-width:100%;height:auto;fill:#111827;shape-rendering:crispEdges}
     .bc-num{text-align:center;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-size:17.5px;font-weight:800;letter-spacing:.1em;text-indent:.1em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;margin-top:5px;color:#111827;flex:none;line-height:1.2}
     .bc-cap{text-align:center;font-size:10.8px;color:#64748b;margin-top:3px;line-height:1.4;letter-spacing:-.01em;flex:none;text-wrap:pretty}
-    .kiosk-warn{margin:8px 10px 0;background:#fffbeb;border:1.5px solid #f59e0b;border-left:4px solid #d97706;border-radius:12px;padding:10px 12px;flex:none;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+    .kiosk-warn{margin:6px 10px 8px;background:#fffbeb;border:1.5px solid #f59e0b;border-left:4px solid #d97706;border-radius:12px;padding:7px 12px;flex:none;text-align:left;word-break:keep-all;overflow-wrap:break-word}
     .kw-title{font-size:13px;font-weight:700;color:#92400e;line-height:1.4;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
-    .guide{margin:0 10px;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:11px 13px 11px;font-size:11.8px;line-height:1.45;color:#334155;flex:none;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
+    .kw-sub{display:block;font-size:12px;font-weight:600;color:#a16207;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;margin-top:0}
+    .guide{margin:0 10px;background:#f1f6ff;border:1px solid #d8e5ff;border-radius:12px;padding:10px 13px 10px;font-size:11.8px;line-height:1.45;color:#334155;flex:none;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
     .g-title{font-weight:800;color:#1d4ed8;font-size:12px;letter-spacing:-.01em;line-height:1.35;margin-bottom:4px}
     .g-list{margin:0;padding-left:15px}
-    .g-list li{margin:0 0 1.5px;line-height:1.45;text-wrap:pretty;overflow-wrap:break-word}
+    .g-list li{margin:0 0 1px;line-height:1.45;text-wrap:pretty;overflow-wrap:break-word}
     .g-list li:last-child{margin-bottom:0}
     .g-list li::marker{color:#64748b}
     .g-list li.g-at{overflow-wrap:break-word}
@@ -109,7 +111,7 @@
     .wrap.multi .bc-box{padding:7px 8px 7px}
     .wrap.multi .bc-num{margin-top:4px}
     .wrap.multi .bc-cap{margin-top:2px;line-height:1.35}
-    .wrap.multi .kiosk-warn{padding:7px 11px;margin-top:6px}
+    .wrap.multi .kiosk-warn{padding:6px 11px;margin:5px 10px 7px}
     .wrap.multi .guide{padding:8px 12px;font-size:11.2px;line-height:1.4}
     .wrap.multi .g-title{font-size:11.5px;margin-bottom:3px}
     .wrap.multi .nav{padding:5px 16px 0}
@@ -699,7 +701,6 @@
             '</div>' +
             '<div class="sp"></div>' +
             '<div class="bc-box"><div class="bc-svg" data-bc="' + esc(it.barcode) + '"></div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
-            '<div class="kiosk-warn" role="note" aria-label="Kiosks unavailable – ' + kwPhrase + '"><div class="kw-title">⚠️ ' + kwPhrase + ' (Kiosks unavailable)</div></div>' +
             '<div class="sp"></div>' +
             '<div class="guide"><div class="g-title">Ticket Locations &amp; Guide</div><ul class="g-list">' +
               '<li>Please visit the designated location for each ticket type and present your ticket for use.</li>' +
@@ -709,6 +710,7 @@
               (total > 1 ? '<li>Multiple tickets: use [Prev] / [Next] below to view each barcode.</li>' : '') +
             '</ul></div>' +
             '<div class="sp"></div>' +
+            '<div class="kiosk-warn" role="note" aria-label="Kiosks unavailable – ' + kwPhrase + '"><div class="kw-title">⚠️ ' + kwPhrase + '</div><div class="kw-sub">(Kiosks unavailable)</div></div>' +
           '</div></div>';
         }
         if (total > 1) {
@@ -798,8 +800,10 @@
               var padB = parseFloat(getComputedStyle(w).paddingBottom) || 0;
               var cRect = card.getBoundingClientRect();
               var guideEl = w.querySelector('.guide');
+              var kwEl = w.querySelector('.kiosk-warn');
               var gBottom = guideEl ? guideEl.getBoundingClientRect().bottom : cRect.bottom;
-              if (cRect.bottom > limit - padB + 1 || gBottom > cRect.bottom - 1 || lines > 2 || orphanTime(w, fs)) ok = false;
+              if (kwEl) gBottom = Math.max(gBottom, kwEl.getBoundingClientRect().bottom);
+              if (cRect.bottom > limit - padB + 1 || gBottom > cRect.bottom - 1 || lines > 2 || orphanTime(w, fs) || (card.scrollHeight - card.clientHeight > 1)) ok = false;
               w.style.display = 'none';
               if (!ok) break;
             }
