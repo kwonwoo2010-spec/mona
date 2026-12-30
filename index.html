@@ -101,6 +101,20 @@
       #content{flex:0 0 auto}
       .ticket-wrap{flex:0 0 auto;padding:8px 16px 10px}
     }
+    /* 멀티 티켓(Prev/Next 네비 + 안내 1줄 추가) — 390×844 한 화면에 들어가도록 여백만 압축 */
+    .wrap.multi .sp{min-height:2px}
+    .wrap.multi .t-head{padding:6px 16px 4px}
+    .wrap.multi .t-row{padding:3px 0}
+    .wrap.multi .t-rows--lesson .t-row{padding:2.5px 0}
+    .wrap.multi .bc-box{padding:7px 8px 7px}
+    .wrap.multi .bc-num{margin-top:4px}
+    .wrap.multi .bc-cap{margin-top:2px;line-height:1.35}
+    .wrap.multi .kiosk-warn{padding:7px 11px;margin-top:6px}
+    .wrap.multi .guide{padding:8px 12px;font-size:11.2px;line-height:1.4}
+    .wrap.multi .g-title{font-size:11.5px;margin-bottom:3px}
+    .wrap.multi .nav{padding:5px 16px 0}
+    .wrap.multi .nav-btn{min-height:42px;padding:8px}
+    .wrap.multi .foot{margin-top:2px}
   </style>
 </head>
 <body>
@@ -703,6 +717,11 @@
             '<button type="button" class="nav-btn" id="btnNext">Next &gt;</button></div>';
         }
         document.getElementById('content').innerHTML = html;
+        var wrapRoot = document.querySelector('.wrap');
+        if (wrapRoot) {
+          if (total > 1) wrapRoot.classList.add('multi');
+          else wrapRoot.classList.remove('multi');
+        }
 
         // One shared module width for every ticket: largest integer device-pixel module that fits
         var hosts = document.querySelectorAll('.bc-svg[data-bc]');
@@ -749,7 +768,7 @@
             var span = title.querySelector('.t-time');
             if (!span) return false;
             var tr = title.getBoundingClientRect(), sr = span.getBoundingClientRect();
-            var lh = fs * 1.16;
+            var lh = fs * 1.25;
             if (sr.top < tr.top + lh * 0.75) return false;
             var range = document.createRange();
             range.selectNodeContents(title);
@@ -774,7 +793,7 @@
               var card = w.querySelector('.ticket');
               var en = w.querySelector('.t-item-en');
               var lines = 1;
-              if (en) lines = Math.round(en.getBoundingClientRect().height / (fs * 1.16));
+              if (en) lines = Math.round(en.getBoundingClientRect().height / (fs * 1.25));
               var limit = (navEl || footEl).getBoundingClientRect().top;
               var padB = parseFloat(getComputedStyle(w).paddingBottom) || 0;
               var cRect = card.getBoundingClientRect();
