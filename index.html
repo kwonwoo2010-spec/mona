@@ -400,13 +400,14 @@
         helmet:      { en: 'Dragon Plaza, next to Gate 2 – Helmet Rental Center', ko: '드래곤프라자 2번 게이트 옆' },
         lift:        { en: 'Main Ticket Office', ko: '메인 매표소' },
         rental:      { en: 'Main Ticket Office', ko: '메인 매표소' },
-        skiLesson:   { en: 'Ski School', ko: '스키학교' },
-        boardLesson: { en: 'Snowboard School', ko: '보드학교' },
+        skiLesson:   { en: 'Ski School Desk', ko: '스키학교 데스크' },
+        boardLesson: { en: 'Snowboard School Desk', ko: '보드강습 데스크' },
         sled:        { en: 'Next to the Yellow Slope – Sledding Ticket Office', ko: '옐로우 슬로프 옆' },
         anifore:     { en: 'Gold Snack (Throughout the Gold Slope Area) – Anifore Ticket Office', ko: '골드 스낵' },
         inart:       { en: 'Behind Greenpia Condo (Rainbow Parking Lot) – INART Ticket Office', ko: '그린피아콘도 뒤' },
         waterpark:   { en: 'Water Park Ticket Office', ko: '워터파크 매표소' },
         chalet:      { en: 'Dragon Valley Hotel – The Chalet', ko: '드래곤밸리호텔' },
+        haban:       { en: 'Haban Restaurant', ko: '하반레스토랑' },
         sauna:       { en: 'Dragon Valley Hotel 1F – Sauna', ko: '드래곤밸리호텔 1층' }
       };
 
@@ -465,7 +466,8 @@
           else if (/워터\s*파크|피크\s*아일랜드|water\s*park|peak\s*island/i.test(src)) typeKey = 'waterpark';
           else if (/눈\s*썰매|썰매|sled/i.test(src)) typeKey = 'sled';
           else if (/애니\s*포레|anifore/i.test(src)) typeKey = 'anifore';
-          else if (/인\s*아트|inart/i.test(src)) typeKey = 'inart';
+          else if (/이\s*나\s*트|인\s*아\s*트|inart/i.test(src)) typeKey = 'inart';
+          else if (/하반|haban/i.test(src)) typeKey = 'haban';
           else if (/더\s*샬레|조식|chalet|breakfast/i.test(src)) typeKey = 'chalet';
           else if (/사우나|sauna/i.test(src)) typeKey = 'sauna';
           else if (isLesson && isBoard) typeKey = 'boardLesson';
@@ -492,6 +494,7 @@
         inart:       'INART',
         waterpark:   'Water Park',
         chalet:      'The Chalet Breakfast',
+        haban:       'Haban Breakfast',
         sauna:       'Sauna'
       };
 
@@ -552,12 +555,45 @@
         var en = m ? m[2].trim() : '';
         var isSchool = /스쿨|스키학교|보드학교/.test(v) || /school desk/i.test(v);
         if (isSchool) {
-          if (isBoardLesson(it.item, it.itemEn)) return { en: 'Snowboard School Desk', ko: '보드학교' };
-          if (/스키|ski/i.test(String(it.item || '') + ' ' + String(it.itemEn || ''))) return { en: 'Ski School Desk', ko: '스키학교' };
+          if (isBoardLesson(it.item, it.itemEn)) return { en: 'Snowboard School Desk', ko: '보드강습 데스크' };
+          if (/스키|ski/i.test(String(it.item || '') + ' ' + String(it.itemEn || ''))) return { en: 'Ski School Desk', ko: '스키학교 데스크' };
           return { en: en || 'Ski & Snowboard School Desk', ko: ko || '스키·보드 스쿨 카운터' };
         }
         if (en && ko) return { en: en, ko: ko };
         return { en: v, ko: '' };
+      }
+
+      // 헬멧이 포함된 리프트/렌탈 복합 패키지 여부 — 렌탈+리프트+헬멧 패키지 (헬멧) 같은 티켓은 헬멧 단품이 아니다
+      function isMixedHelmetPackage(it) {
+        var ko = String(it && it.item || '');
+        var en = String(it && it.itemEn || '');
+        var src = ko + ' ' + en;
+        if (!/헬멧|helmet/i.test(src)) return false;
+        var hasLift = /리프트|\blift\b|lift\s*pass/i.test(src);
+        var hasRental = /렌탈|rental/i.test(src);
+        var hasPkg = /패키지|package/i.test(src);
+        if (hasLift) return true;
+        if (hasRental && (hasPkg || /[+＋]/.test(ko) || /[+＋]/.test(en))) return true;
+        return false;
+      }
+
+      // 키오스크 불가 안내 문구 — 공식 품목별 전용 데스크/창구, 미분류는 장소 확인 안내
+      function kioskWarnPhrase(it) {
+        var off = officialVenue(it);
+        var key = off ? off.key : '';
+        if (key === 'helmet' && isMixedHelmetPackage(it)) return 'Please visit the Main Ticket Office';
+        if (key === 'skiLesson') return 'Please visit the Ski School Desk';
+        if (key === 'boardLesson') return 'Please visit the Snowboard School Desk';
+        if (key === 'chalet') return 'Please visit The Chalet Desk';
+        if (key === 'haban') return 'Please visit Haban Restaurant';
+        if (key === 'sled') return 'Please visit the Sledding Park';
+        if (key === 'anifore') return 'Please visit the Anifore Desk';
+        if (key === 'helmet') return 'Please visit the Helmet Desk';
+        if (key === 'sauna') return 'Please visit the Sauna Desk';
+        if (key === 'waterpark') return 'Please visit the Water Park Desk';
+        if (key === 'inart') return 'Please visit the INART Desk';
+        if (key === 'lift' || key === 'rental' || key === 'cablecar') return 'Please visit the Main Ticket Office';
+        return 'Please check the venue above';
       }
       // <<< VENUE_MAP_END
 
@@ -642,6 +678,7 @@
           var dateValCls = DATE_STACKED ? 't-v t-v--stack' : 't-v';
           var placeInfoRaw = placeInfo(it);
           var guidePlace = placeInfoRaw.en || placeInfoRaw.ko || '';
+          var kwPhrase = kioskWarnPhrase(it);
           html += '<div class="card-wrap ticket-wrap" style="display:' + (t === 0 ? 'flex' : 'none') + ';"><div class="ticket">' +
             '<div class="t-head">' + (total > 1 ? '<div class="t-count">TICKET ' + (t + 1) + ' / ' + total + '</div>' : '') + '<div class="t-item">' + titleHtml + '</div></div>' +
             '<div class="t-rows' + (lesson ? ' t-rows--lesson' : '') + '">' +
@@ -657,7 +694,7 @@
             '</div>' +
             '<div class="sp"></div>' +
             '<div class="bc-box"><div class="bc-svg" data-bc="' + esc(it.barcode) + '"></div><div class="bc-num">' + esc(it.barcode) + '</div><div class="bc-cap">Please increase your smartphone screen brightness for smooth scanning.</div></div>' +
-            '<div class="kiosk-warn" role="note" aria-label="Kiosks unavailable – Please visit the ticket office"><div class="kw-title">⚠️ Please visit the ticket office (Kiosks unavailable)</div></div>' +
+            '<div class="kiosk-warn" role="note" aria-label="Kiosks unavailable – ' + kwPhrase + '"><div class="kw-title">⚠️ ' + kwPhrase + ' (Kiosks unavailable)</div></div>' +
             '<div class="sp"></div>' +
             '<div class="guide"><div class="g-title">Ticket Locations &amp; Guide</div><ul class="g-list">' +
               '<li>Please visit the designated location for each ticket type and present your ticket for use.</li>' +
